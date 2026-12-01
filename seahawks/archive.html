@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive | Hawks War Room</title>
+<meta name="description" content="Every Hawks War Room game prep sheet, postgame review and score-prediction result from the 2026 Seahawks season.">
+<link rel="canonical" href="https://www.hawkswarroom.com/archive">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0a0f1c;--bg2:#101829;--panel:#141e33;--line:#233150;--ink:#eef1f7;--mute:#93a0bb;--dim:#5f6c88;
+--sea:#c9ff3d;--opp:#ffb347;--good:#79e87a;--bad:#ff7b72;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--sans:"Barlow","Helvetica Neue",Arial,sans-serif;--disp:"Anton","Impact","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;
+background-image:radial-gradient(1200px 600px at 80% -10%,rgba(201,255,61,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(255,179,71,.06),transparent 60%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.wrap{max-width:700px;margin:0 auto;padding:0 18px 80px}
+a{color:var(--sea)}
+.site-home{padding:14px 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.site-home a{color:var(--mute);text-decoration:none}
+.site-home a:hover{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.top b{color:var(--ink);font-weight:500}
+.hero{position:relative;padding:22px 0 10px;border-top:1px solid var(--line)}
+.vs{font-family:var(--disp);font-size:clamp(44px,12vw,84px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin:0}
+.vs .o{color:var(--opp)}.vs .s{color:var(--sea)}.vs .at{color:var(--dim);font-size:.5em;vertical-align:middle;margin:0 .1em}
+.meta{font-family:var(--mono);font-size:13px;color:var(--mute);margin:14px 0 0;line-height:1.7}
+.meta b{color:var(--ink);font-weight:500}
+.rec{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:4px;margin-right:6px}
+h1.hl{font-family:var(--disp);font-size:clamp(34px,9vw,58px);line-height:1;text-transform:uppercase;margin:26px 0 12px;letter-spacing:.01em}
+.dek{font-size:19px;line-height:1.5;color:#d6dced;margin:0 0 16px}
+.story{padding-left:20px;margin:0;color:var(--mute)}.story li{margin:6px 0}
+.nav{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 12px;margin:18px -18px 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:inline-block;margin-left:18px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--bg2)}
+.nav a:last-child{margin-right:18px}
+section{padding-top:34px;scroll-margin-top:60px}
+h2{font-family:var(--disp);font-size:34px;line-height:1;text-transform:uppercase;margin:0 0 6px;letter-spacing:.01em}
+h2 small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim);margin-top:6px;text-transform:uppercase}
+.sub{color:var(--mute);margin:0 0 18px;font-size:16px}
+h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin:26px 0 8px;font-weight:500}
+h3.o{color:var(--opp)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:12px 0 2px}
+/* Game Prep Sheet */
+.card{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:18px 0;border-top:1px solid var(--line);animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cn{font-family:var(--disp);font-size:34px;line-height:1;color:var(--sea);opacity:.9}
+.cb .k:first-child{margin-top:2px}
+.see{font-family:var(--disp);font-size:22px;line-height:1.15;margin:0 0 4px;letter-spacing:.005em}
+.watch{margin:0 0 4px;font-weight:600;color:#fff}
+.why{margin:0 0 10px;color:var(--mute);font-size:16px}
+.lab{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--mute)}
+.lab.derived{border-color:#2f5e8a;color:#8dc6ff}.lab.verified{border-color:#2f7a4a;color:var(--good)}.lab.airead{border-color:#7a5a2f;color:var(--opp)}.lab.model{border-color:#6a3f8a;color:#d7a8ff}
+/* quick prediction */
+.callgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 18px}
+.callcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;position:relative}
+.callcard.hq{border-color:#2d4a2f;background:linear-gradient(180deg,#132217,var(--panel))}
+.cscore{display:flex;flex-direction:column;gap:2px;font-family:var(--disp);font-size:clamp(22px,6.5vw,30px);line-height:1.05;text-transform:uppercase;margin:4px 0 8px}
+.cscore .s{color:var(--sea)}.cscore .o{color:var(--opp)}
+.cn2{font-family:var(--disp);font-size:clamp(20px,5.5vw,26px);line-height:1.05;text-transform:uppercase;margin:4px 0 8px}
+.cn2.s{color:var(--sea)}.cn2.o{color:var(--opp)}
+.pt b.s{color:var(--sea)}.pt b.o{color:var(--opp)}
+h3 small{display:none}
+.prob{font-family:var(--mono);font-size:12px;color:var(--mute);margin-bottom:10px;line-height:1.5}
+.conc p{margin:0 0 12px;font-size:17px;line-height:1.55;color:#d6dced}
+.pt.small td{font-size:13px;padding:7px 3px}
+.bt .ml{white-space:nowrap;font-size:13px}.bt .mv{font-size:13px}.pt.small .use{white-space:normal;font-size:11.5px}
+/* comparisons */
+.cmphead,.cmp{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.cmphead{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-top:0}
+.cmphead .s{color:var(--sea)}.cmphead .o{color:var(--opp)}
+.cl{font-size:15px;color:var(--mute)}
+.cs b,.co b{display:block;font-family:var(--mono);font-size:18px;font-weight:500}
+.cs b{color:var(--sea)}.co b{color:var(--opp)}
+.rk{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:3px;background:#1c2740;color:var(--mute);margin-top:2px}
+.rk.good{background:#173322;color:var(--good)}.rk.bad{background:#3a1d1d;color:var(--bad)}.rk.hi{background:#1c2740;color:#aab6d0}
+/* metric tables */
+.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.mt.small td{padding:5px 4px;font-size:14px}
+.ml{color:var(--mute)}.mv{font-family:var(--mono);font-size:16px;text-align:right;white-space:nowrap}
+.mr{text-align:right;white-space:nowrap}.lg{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right;white-space:nowrap}
+.ident{color:var(--mute);font-size:15px;margin:6px 0 10px;line-height:1.55}.ident b{color:var(--ink);font-weight:600}
+/* players */
+.qb{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:8px 0 14px}
+.qbn{font-family:var(--disp);font-size:26px;text-transform:uppercase;letter-spacing:.01em}
+.qbs{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.qbs span b{display:block;font-size:17px;color:var(--ink);font-weight:500;letter-spacing:0}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:9px 4px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+.pt tr.off td{opacity:.55}
+.pos{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:4px}
+.use{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--mute);white-space:nowrap;line-height:1.6}.use i{color:var(--dim)}
+@media(max-width:560px){.pt .use{white-space:normal;overflow-wrap:anywhere}}
+.gone,.warn,.new{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.gone{background:#3a1d1d;color:var(--bad)}.warn{background:#3d2f12;color:var(--opp)}.new{background:#173322;color:var(--good)}
+/* meeting */
+.meet{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+.score{display:flex;gap:18px;font-family:var(--disp);font-size:40px;line-height:1;text-transform:uppercase;margin:6px 0 10px;color:var(--dim)}
+.score .w{color:var(--ink)}
+.note{color:var(--mute);font-size:15px;margin:12px 0 0}
+/* iq */
+.iq{border-top:1px solid var(--line);padding:12px 0}
+.iq summary{cursor:pointer;font-family:var(--disp);font-size:22px;text-transform:uppercase;letter-spacing:.01em;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.iq summary::after{content:"+";font-family:var(--mono);color:var(--sea);font-size:22px}
+.iq[open] summary::after{content:"–"}
+.iq p{margin:10px 0 0;color:var(--mute);font-size:16px}.iq .ex{color:#d6dced}.iq .ex b{color:var(--sea);font-weight:600}
+/* footer */
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--mute);margin:12px 0}
+.legend .lab{align-self:start;margin-top:3px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);line-height:1.6}
+footer p{margin:8px 0}
+.support-card{margin:0 0 26px;padding:18px;border:1px solid rgba(201,255,61,.45);border-radius:12px;background:radial-gradient(480px 180px at 100% 0,rgba(201,255,61,.14),transparent 65%),var(--panel);color:var(--ink)}
+.support-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin-bottom:5px}
+.support-card strong{display:block;font-family:var(--disp);font-size:clamp(22px,6vw,28px);font-weight:400;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.support-card p{margin:8px 0 14px;color:var(--mute);font-size:15px;line-height:1.5}
+.support-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:7px;background:var(--sea);box-shadow:0 8px 24px rgba(201,255,61,.12);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.09em;line-height:1;text-decoration:none;text-transform:uppercase;transition:transform .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out}
+.support-link:hover{background:#ddff80;box-shadow:0 10px 28px rgba(201,255,61,.2);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.support-link{transition:none}.support-link:hover{transform:none}}
+.share{display:block;width:100%;background:transparent;cursor:pointer;text-align:center;margin:30px 0 0;padding:14px;border:1px dashed var(--line);border-radius:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero-actions a,.hero-share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 14px;border-radius:7px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.hero-actions a{background:var(--sea);color:#08111e}
+.hero-share{border:1px solid rgba(201,255,61,.5);background:rgba(201,255,61,.07);color:var(--sea)}
+.hero-share:hover{background:rgba(201,255,61,.13)}
+@media(max-width:520px){.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions a,.hero-share{width:100%}}
+
+
+.brand{padding:26px 0 6px;border-bottom:1px solid var(--line)}
+.brand h1{font-family:var(--disp);font-size:clamp(38px,11vw,66px);line-height:.92;text-transform:uppercase;
+margin:0;letter-spacing:.01em}
+.brand h1{color:var(--sea)}
+.brand h1 span{color:var(--ink)}
+.brand p{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:10px 0 0}
+.rec{display:flex;gap:0;margin:22px 0 6px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rec div{flex:1;padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+.rec div:last-child{border-right:0}
+.rec{background:linear-gradient(180deg,#131d33,var(--panel))}
+.rec b{display:block;font-family:var(--disp);font-size:clamp(24px,7vw,34px);line-height:1;color:var(--sea)}
+.rec span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+color:var(--dim);margin-top:6px}
+.gameday-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);margin:20px 0 8px}
+.game-hero{display:block;position:relative;overflow:hidden;text-decoration:none;color:inherit;border:1px solid #315071;border-radius:16px;margin:10px 0 18px;background:#07111f}
+.game-hero-art{aspect-ratio:16/9;background-image:linear-gradient(180deg,transparent 48%,rgba(7,17,31,.9) 100%),url('2CB54E67-D0B6-4467-BCC9-185F81E4FBF6.png');background-size:cover;background-position:center}
+.game-hero-info{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;padding:18px 20px;background:linear-gradient(180deg,#0b1728,#0a1220)}
+.game-hero-title{font-family:var(--disp);font-size:clamp(30px,8vw,48px);line-height:.95;text-transform:uppercase;color:#fff}
+.game-hero-title b{color:var(--sea);font-weight:400}.game-hero-meta{font-family:var(--mono);font-size:11px;color:var(--mute);line-height:1.65;margin-top:8px}
+.game-hero-cta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--sea);color:#08111e;padding:11px 13px;border-radius:6px;white-space:nowrap;font-weight:700}
+.game-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 18px;background:var(--panel)}
+.game-strip div{padding:12px;text-align:center;border-right:1px solid var(--line)}.predictions-title{margin:24px 0 10px}.predictions-title h2{margin:0;font-family:var(--disp);font-size:30px;text-transform:uppercase;color:#fff}.predictions-title p{margin:5px 0 0;font-family:var(--mono);font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}.picks-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;background:transparent;overflow:visible}.picks-strip div{border:1px solid rgba(200,245,60,.24)!important;border-radius:10px;background:linear-gradient(135deg,rgba(200,245,60,.08),rgba(12,24,40,.92));padding:16px 10px}.picks-strip .model-pick{border-color:var(--line)!important;background:var(--panel)}.picks-strip .group-pick{grid-column:span 2;border-color:rgba(200,245,60,.55)!important;background:linear-gradient(135deg,rgba(200,245,60,.14),rgba(12,24,40,.94))}.picks-strip .group-pick b{color:var(--sea)}.picks-strip .group-pick small{display:block;margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}.picks-strip b{font-size:22px}.picks-strip span{display:block;margin-top:6px}.game-strip div:last-child{border:0}.game-strip b{display:block;font-family:var(--disp);font-size:22px;color:#fff}.game-strip span{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+@media(max-width:560px){.picks-strip{grid-template-columns:repeat(2,1fr)}.picks-strip div:nth-child(n){border:1px solid var(--line)!important}.game-hero-info{grid-template-columns:1fr}.game-hero-cta{text-align:center}.game-hero-art{aspect-ratio:16/10}}
+.hero-card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:18px;margin:18px 0;transition:border-color .15s,transform .15s ease-out}
+.hero-card:hover{border-color:var(--sea)}
+.hero-card.current{padding:clamp(22px,5vw,32px);border-color:color-mix(in oklch,var(--sea) 42%,var(--line));
+background:radial-gradient(600px 220px at 88% 0,rgba(201,255,61,.13),transparent 65%),var(--panel)}
+.hero-card.current:hover{transform:translateY(-2px)}
+.hero-card.current .mu{font-size:clamp(38px,10vw,58px);margin:12px 0 10px}
+.hero-card.current .go{margin-top:18px;color:var(--ink);border-color:var(--sea)}
+.hero-card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+.hero-card .mu{font-family:var(--disp);font-size:clamp(26px,7.5vw,40px);line-height:1.02;text-transform:uppercase;
+margin:8px 0 6px;color:var(--sea)}
+.hero-card .mu .o{color:var(--opp)}.hero-card .mu .at{color:var(--dim);font-size:.55em;margin:0 .14em}
+.hero-card .sub2{font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.6}
+.hero-card .go{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+text-transform:uppercase;color:var(--sea);border-bottom:1px solid var(--line);padding-bottom:2px}
+.hero-card.past{background:transparent;border-radius:8px;padding:14px 16px;margin-top:10px}
+.hero-card.past .tag{color:var(--opp)}
+.hero-card.past .mu{font-size:clamp(24px,6vw,30px);margin:6px 0 4px}
+.hero-card.past .go{margin-top:8px;color:var(--mute)}
+.arch{display:grid;gap:0}
+.arch a{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:12px 4px;
+border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.arch a:hover{background:#111a2c}
+.arch .wk{font-family:var(--mono);font-size:10px;color:var(--dim);line-height:1.35}
+.arch .op{font-weight:600;font-size:15px;color:var(--ink)}
+.arch a:hover .op{color:var(--sea)}
+.arch .op i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:6px}
+.arch .sc{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.arch .sc.w{color:var(--good)}.arch .sc.l{color:var(--bad)}
+.arch .sc.up{color:var(--mute)}
+.helmet-stack{display:flex;flex-wrap:wrap;align-items:flex-end;list-style:none;margin:14px 0 0;padding:6px 18px 8px 0}
+.helmet-stack li{position:relative;width:94px;margin:0 -10px 6px 0;z-index:var(--z)}
+.helmet-link{display:flex;position:relative;width:108px;min-height:104px;align-items:center;justify-content:flex-start;
+flex-direction:column;color:inherit;text-decoration:none;transform:rotate(var(--tilt));transform-origin:50% 80%;
+transition:transform .18s cubic-bezier(.22,1,.36,1),filter .18s ease-out}
+.helmet-link:hover{z-index:30;transform:translateY(-6px) rotate(0);filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.helmet-link:focus-visible{z-index:31;border-radius:8px}
+.helmet-link svg{display:block;width:108px;height:82px;overflow:visible}
+.helmet-shell{fill:var(--shell);stroke:color-mix(in oklch,var(--shell) 55%,#0a0f1c);stroke-width:2.5}
+.helmet-stripe{fill:none;stroke:var(--stripe);stroke-width:5;stroke-linecap:round}
+.helmet-mask{fill:none;stroke:var(--mask);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.helmet-ear{fill:var(--bg);stroke:var(--mask);stroke-width:4}
+.helmet-mark{fill:var(--mark);font-family:var(--disp);font-size:20px;letter-spacing:.04em;text-anchor:middle}
+.helmet-score{margin-top:-2px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);
+font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--good);white-space:nowrap}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.bars{margin:10px 0}
+.bar{display:grid;grid-template-columns:52px 1fr 54px;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.bar .lbl{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.bar .track{height:8px;background:#16203a;border-radius:4px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar .fill.pos{background:var(--sea)}.bar .fill.neg{background:var(--opp)}
+.bar .val{font-family:var(--mono);font-size:12px;text-align:right}
+@media(prefers-reduced-motion:reduce){.hero-card,.helmet-link{transition:none}.hero-card.current:hover{transform:none}.helmet-link:hover{transform:rotate(var(--tilt))}}
+
+/* Week 2 postgame homepage */
+.postgame-hero{overflow:hidden;border:1px solid #315071;border-radius:16px;background:#07111f;margin:10px 0 18px}
+.postgame-hero-art{min-height:410px;display:flex;align-items:flex-end;padding:28px 24px;background-image:linear-gradient(90deg,rgba(5,13,24,.97) 0%,rgba(5,13,24,.76) 43%,rgba(5,13,24,.08) 75%),linear-gradient(180deg,transparent 50%,rgba(5,13,24,.9) 100%),url('6DD67930-9BD1-4833-86F0-61AAAD71B2DD.png');background-size:cover;background-position:center}
+.postgame-copy{max-width:470px}.postgame-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sea)}
+.postgame-script{font-size:clamp(25px,6vw,38px);font-weight:600;font-style:italic;line-height:1;color:var(--sea);margin:16px 0 4px;transform:rotate(-2deg);transform-origin:left center}
+.postgame-title{font-family:var(--disp);font-size:clamp(54px,13vw,88px);line-height:.86;text-transform:uppercase;color:#fff}.postgame-title b{color:var(--sea);font-weight:400}.postgame-title.long{font-size:clamp(38px,10vw,64px);line-height:.91}
+.postgame-copy p{max-width:400px;margin:16px 0;color:#e6edf7;font-size:18px;line-height:1.35}.postgame-copy a{display:inline-block;padding:11px 14px;border-radius:6px;background:var(--sea);color:#07111f;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.postgame-scorebar{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 18px;background:#071522;border-top:1px solid #315071}
+.pg-final,.pg-note{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.pg-note{text-align:right}
+.postgame-scorebar strong{text-align:right;font-family:var(--disp);font-size:28px;font-weight:400;text-transform:uppercase}.postgame-scorebar strong b{color:var(--sea);font-weight:400}.postgame-scorebar strong i{color:var(--dim);font-style:normal;margin:0 8px}
+.diff-title{margin-top:26px}
+.pick-actual{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-family:var(--mono)}
+.pick-actual span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.pick-actual b{font-family:var(--disp);font-size:24px;font-weight:400;color:#fff}.pick-actual b:first-of-type{color:var(--sea)}.pick-actual small{margin-left:auto;font-size:10px;color:var(--mute)}
+.leaderboard{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.lb-row{display:grid;grid-template-columns:42px minmax(110px,1.2fr) 92px 66px 66px 76px;align-items:center;border-top:1px solid var(--line);min-height:58px}.lb-row:first-child{border-top:0}
+.lb-head{min-height:34px;background:#0f1728;color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase}
+.lb-row>div{padding:9px 8px}.lb-rank{font-family:var(--disp);font-size:22px;color:var(--dim);text-align:center}.lb-name{font-weight:600}.lb-name small{display:block;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.lb-score{font-family:var(--disp);font-size:22px;color:#fff}.lb-delta{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}.lb-total{font-family:var(--disp);font-size:30px;color:#fff;text-align:center;line-height:1}.lb-total small{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.lb-row.leader{background:linear-gradient(90deg,rgba(201,255,61,.13),transparent 72%)}.lb-row.leader .lb-rank,.lb-row.leader .lb-name,.lb-row.leader .lb-total{color:var(--sea)}
+.lb-benchmarks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.lb-benchmark{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);font-family:var(--mono);font-size:10px;color:var(--mute)}.lb-benchmark b{color:#fff}.lb-benchmark strong{color:var(--sea);font-weight:500}
+@media(max-width:560px){.lb-row{grid-template-columns:32px minmax(58px,1fr) 62px 46px 46px 52px;min-height:54px}.lb-row>div{padding:8px 4px}.lb-head{font-size:7px}.lb-rank{font-size:18px}.lb-score{font-size:18px}.lb-delta{font-size:10px}.lb-total{font-size:25px}.lb-name{font-size:13px}.lb-name small{display:none}.pick-actual small{width:100%;margin-left:0}.lb-benchmarks{grid-template-columns:1fr}.postgame-hero-art{min-height:500px;padding:24px 18px;background-image:linear-gradient(180deg,rgba(5,13,24,.06) 15%,rgba(5,13,24,.78) 54%,rgba(5,13,24,.98) 100%),url('6DD67930-9BD1-4833-86F0-61AAAD71B2DD.png');background-position:62% center}.postgame-title{font-size:60px}.postgame-scorebar{grid-template-columns:auto 1fr}.pg-final{grid-column:auto}.pg-note{display:none}}
+.postgame-hero-art.wk3-postgame-art{background-image:linear-gradient(180deg,rgba(5,13,24,.03) 0%,rgba(5,13,24,.10) 42%,rgba(5,13,24,.82) 72%,rgba(5,13,24,.98) 100%),url('week3-postgame-jsn.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}
+@media(max-width:560px){.postgame-hero-art.wk3-postgame-art{background-image:linear-gradient(180deg,rgba(5,13,24,.02) 0%,rgba(5,13,24,.08) 38%,rgba(5,13,24,.82) 62%,rgba(5,13,24,.99) 100%),url('week3-postgame-jsn.jpg');background-size:cover,auto 62%;background-position:center,center top;background-repeat:no-repeat}.postgame-title.long{font-size:clamp(38px,10.5vw,52px)}}
+
+
+
+.wk3-feature{border:1px solid #466745;border-radius:16px;overflow:hidden;background:var(--panel);margin:10px 0 25px}
+.wk3-art{position:relative;display:flex;align-items:flex-end;min-height:clamp(395px,85vw,560px);padding:26px;isolation:isolate;background-color:#091827;background-image:linear-gradient(180deg,rgba(5,13,24,.02) 0%,rgba(5,13,24,.06) 44%,rgba(5,13,24,.72) 76%,rgba(5,13,24,.94) 100%),url('E2E1165C-12F7-4A94-AD1A-C53B4CBF9DE4.png'),radial-gradient(ellipse at -8% 20%,rgba(201,255,61,.25),transparent 50%),linear-gradient(124deg,#061927,#14283e 54%,#301b2e);background-size:cover,cover,cover,cover;background-position:center,center 35%,center,center;background-repeat:no-repeat}
+.wk3-art:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.055;background:repeating-linear-gradient(120deg,transparent 0,transparent 58px,rgba(201,255,61,.13) 60px,transparent 62px)}
+.wk3-eyebrow{font-family:var(--mono);color:var(--sea);text-transform:uppercase;letter-spacing:.17em;font-size:10px}
+.wk3-art-title{display:flex;align-items:center;gap:clamp(10px,3vw,24px);font-family:var(--disp);font-size:clamp(65px,17vw,113px);line-height:1.08;letter-spacing:.012em;color:#f6f9fc}
+.wk3-art-title i{font-style:normal;font-size:.44em;color:var(--sea)}
+.wk3-art-title .was{color:#f0c5a4}
+.wk3-art-sub{font-family:var(--mono);font-size:11px;color:#d2dcf0;letter-spacing:.08em;text-transform:uppercase}
+.wk3-copy{padding:20px 22px 22px}
+.wk3-copy h2{font-family:var(--disp);font-size:clamp(30px,8vw,42px);line-height:1.02;margin:2px 0 9px;color:#fff;text-transform:uppercase}
+.wk3-copy p{font-size:16px;line-height:1.52;color:#cbd5e8;margin:8px 0}
+.wk3-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.wk3-stats>div{border:1px solid var(--line);border-radius:9px;background:#0c182a;padding:10px}
+.wk3-stats strong{display:block;font-family:var(--disp);font-size:clamp(22px,6vw,31px);color:var(--sea);line-height:1.05}
+.wk3-stats small{display:block;font-family:var(--mono);font-size:9px;color:var(--mute);margin-top:6px;line-height:1.4;text-transform:uppercase}
+.wk3-cta{display:block;text-align:center;text-decoration:none;text-transform:uppercase;font-family:var(--mono);font-size:11px;letter-spacing:.09em;font-weight:600;padding:13px;border-radius:7px;color:#07111f;background:var(--sea)}
+.wk3-cta:hover{background:#e0ff8c}
+.wk3-after{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:9px;line-height:1.45}
+@media(max-width:560px){.wk3-art{min-height:255px;padding:20px}.wk3-copy{padding:17px}.wk3-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.wk3-stats>div{padding:8px}}
+
+
+
+.wk3-forecast{margin:18px 0 23px;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#142036,#0d1728)}
+.wk3-forecast h2{font:32px/1 var(--disp);margin:0 0 12px;text-transform:uppercase}
+.wk3-scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wk3-scorecard{padding:15px;border:1px solid #2b3c5a;border-radius:10px;background:#0b182a}
+.wk3-scorecard.jesse{background:linear-gradient(150deg,#162a23,#0b182a);border-color:#506c38}
+.wk3-scorecard .k{margin:0 0 9px;color:var(--mute)}
+.wk3-scorecard strong{display:block;font:clamp(23px,6vw,32px)/1.08 var(--disp);color:var(--sea);letter-spacing:.015em}
+.wk3-scorecard strong span{color:#f0c5a4}
+.wk3-scorecard small{display:block;font:10px/1.5 var(--mono);color:var(--mute);margin-top:8px}
+.wk3-picklist{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.wk3-pickchip{border:1px solid #385032;border-radius:7px;background:#12241b;padding:8px 10px;font:11px var(--mono);color:#e3ecf4}
+.wk3-pickchip b{color:var(--sea)}
+.wk3-groupcard{margin-top:12px;border:1px dashed #476439;border-radius:8px;padding:10px 12px;font:11px/1.5 var(--mono);color:var(--mute)}
+.wk3-groupcard b{color:var(--sea)}
+@media(max-width:390px){.wk3-forecast{padding:12px}.wk3-scorecard{padding:11px}}
+
+@media(max-width:560px){.wk3-art{min-height:clamp(340px,118vw,500px);padding:20px;background-position:center,center 30%,center,center}.wk3-art-title{font-size:clamp(58px,15vw,82px)}.wk3-art-sub{font-size:10px}}
+
+/* Week 4 Chargers preview */
+.w4-home-art{position:relative;overflow:hidden;background:#07111f}
+.w4-home-art img{display:block;position:relative;width:100%;height:auto;opacity:0;transition:opacity .2s ease}
+.w4-home-art img.ready{opacity:1}
+.w4-home-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(5,13,24,.34) 100%);pointer-events:none}
+.w4-home-copy{padding:19px 20px 21px;background:linear-gradient(180deg,#0b1728,#08121f)}
+.w4-home-copy .postgame-kicker{margin-bottom:7px}
+.w4-home-title{font-family:var(--disp);font-size:clamp(35px,8vw,52px);line-height:.94;text-transform:uppercase;color:#fff}
+.w4-home-title b{color:var(--sea);font-weight:400}
+.w4-home-copy p{max-width:560px;margin:11px 0 14px;color:#dce5f2;font-size:16px;line-height:1.45}
+.w4-home-copy a{display:inline-block;padding:10px 13px;border-radius:6px;background:var(--sea);color:#07111f;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:560px){.w4-home-copy{padding:16px}.w4-home-title{font-size:clamp(34px,11vw,46px)}}
+
+.predictions-panel{margin:24px 0 2px}
+.predictions-panel h2{margin-bottom:6px}
+.week-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.week-pick{padding:13px 14px;border:1px solid rgba(201,255,61,.26);border-radius:10px;background:linear-gradient(145deg,rgba(201,255,61,.07),var(--panel))}
+.week-pick span{display:block;font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.week-pick b{display:block;font:25px/1 var(--disp);color:var(--sea);font-weight:400}
+.week-pick.ai-model{border-color:#8659ba;background:linear-gradient(145deg,rgba(141,93,194,.18),var(--panel))}.week-pick.ai-model b{color:#d6b7ff}
+.group-pick-card{margin-top:10px;padding:14px;border:1px solid rgba(201,255,61,.55);border-radius:10px;background:linear-gradient(145deg,rgba(201,255,61,.13),var(--panel))}
+.group-pick-card span{display:block;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.group-pick-card strong{display:block;margin-top:5px;font:31px/1 var(--disp);color:var(--sea);font-weight:400}
+.group-pick-card small{display:block;margin-top:6px;font:11px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:440px){.week-picks{grid-template-columns:1fr 1fr}.week-pick{padding:11px}.week-pick b{font-size:22px}}
+/* Week 4 postgame leaderboard */
+.lb-row{grid-template-columns:42px minmax(100px,1.2fr) 68px 60px 60px 70px 64px}
+@media(max-width:560px){.lb-row{grid-template-columns:30px minmax(55px,1fr) 48px 42px 42px 50px 48px}.lb-row>div{padding:8px 4px}.lb-head{font-size:7px}.lb-score{font-size:19px}.lb-delta{font-size:10px}.lb-total{font-size:25px}}
+
+.lb-row{grid-template-columns:36px minmax(90px,1.2fr) repeat(4,minmax(38px,.6fr)) 68px 58px}
+.previous-picks{margin:16px 0 20px;padding:12px;border:1px solid var(--line);border-radius:9px;color:var(--mute)}
+.previous-picks summary{cursor:pointer;color:var(--sea);font-family:var(--mono);font-size:11px;text-transform:uppercase}
+@media(max-width:560px){.lb-row{grid-template-columns:27px minmax(66px,1.2fr) repeat(4,minmax(25px,.6fr)) 44px 36px}.lb-row>div{padding:8px 2px}.lb-delta{font-size:9px}.lb-total{font-size:23px}.lb-name{font-size:11px}}
+/* CTA alignment */
+.hero-actions a,
+.hero-share,
+.share,
+.support-link,
+.w4-home-copy a,
+.postgame-copy a,
+.game-hero-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.15;
+  vertical-align:middle;
+}
+.hero-share{
+  font:700 11px/1.15 var(--mono);
+}
+.play-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 4px;padding:20px 22px;border:1px solid rgba(201,255,61,.52);border-radius:12px;background:linear-gradient(115deg,rgba(201,255,61,.13),rgba(17,30,51,.96) 75%);text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
+.play-cta:hover{background:linear-gradient(115deg,rgba(201,255,61,.23),rgba(17,30,51,.96) 75%);transform:translateY(-2px)}
+.play-cta .pc-k{display:block;color:var(--sea);font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.play-cta strong{display:block;font:clamp(27px,6vw,36px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.play-cta p{font-size:15px;color:var(--mute);line-height:1.35;margin:6px 0 0}
+.play-cta .pc-arrow{font:36px var(--disp);color:var(--sea);flex:none}
+@media(max-width:500px){.play-cta{padding:16px}.play-cta p{font-size:14px}}
+.leaderboard{overflow-x:auto}.lb-row{grid-template-columns:38px minmax(112px,1.45fr) repeat(5,minmax(37px,1fr)) 67px 49px;min-width:600px}.lb-head{white-space:nowrap}@media(max-width:560px){.lb-row{min-width:620px;grid-template-columns:34px minmax(100px,1.5fr) repeat(5,48px) 64px 50px}.lb-row>div{padding:9px 6px}.lb-head{font-size:9px}}.hero-actions{display:flex;flex-wrap:wrap;gap:9px}.hero-actions a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+
+/* Week 7 scoreboard: six weeks of columns with mobile horizontal scrolling */
+.leaderboard{overflow-x:auto}
+.leaderboard .lb-row{grid-template-columns:36px minmax(100px,1.5fr) repeat(6,minmax(40px,1fr)) 68px 48px;min-width:665px}
+@media(max-width:560px){.leaderboard .lb-row{grid-template-columns:34px minmax(95px,1.45fr) repeat(6,45px) 62px 44px;min-width:695px}.leaderboard .lb-row>div{padding:9px 5px}}
+/* Week 7: primetime story with uploaded hero artwork */
+.primetime-lead{position:relative;overflow:hidden;margin:12px 0 22px;padding:clamp(22px,5vw,42px);border:1px solid #486382;border-radius:16px;background:radial-gradient(700px 380px at 95% 5%,#1c3f50 0%,#101f33 62%,#0a1322 100%)}
+.primetime-lead:before{content:"";position:absolute;right:0;top:0;width:48%;height:4px;background:var(--sea)}
+.primetime-eyebrow{font:11px/1.5 var(--mono);color:var(--sea);letter-spacing:.08em}
+.primetime-head{font:clamp(45px,9vw,88px)/.97 var(--disp);color:#fff;margin:20px 0;text-transform:uppercase}
+.primetime-head b{color:var(--sea);font-weight:normal}
+.primetime-match{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-transform:uppercase;color:#dce7f6;font:clamp(13px,2vw,19px) var(--mono);letter-spacing:.03em}
+.primetime-match span:nth-child(2){color:var(--sea)}
+.primetime-lead>p{font:18px/1.55 var(--sans);max-width:740px;color:#cbd5e5}
+.primetime-details{display:flex;gap:8px;flex-wrap:wrap;margin:21px 0 9px}
+.primetime-details span{padding:8px 10px;border:1px solid #3a5169;border-radius:6px;color:#cfdaeb;font:11px/1.4 var(--mono)}
+.previous-recap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:23px;margin:10px 0 19px}
+.previous-recap-title{font:clamp(29px,6vw,43px)/1.12 var(--disp);margin:11px 0;color:white}
+.previous-recap-title b{color:var(--sea);font-weight:normal}
+.previous-recap p{color:#cbd5e5;line-height:1.55}
+@media(max-width:520px){.primetime-lead{padding:22px 17px}.primetime-head{font-size:clamp(41px,11vw,58px)}.primetime-match{gap:7px}.primetime-details{flex-direction:column}.primetime-details span{width:100%}.previous-recap{padding:19px}}
+
+
+/* Week 7 hero: preserve the uploaded PNG's native proportions on every viewport */
+.week7-home-hero{display:block;overflow:hidden;width:100%;margin:13px 0 0;border:1px solid #486382;border-radius:15px;background:#07111e;line-height:0;text-decoration:none}
+.week7-home-hero img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;aspect-ratio:auto}
+.week7-home-hero:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+
+
+/* Featured Call the Plays card: always below the current week's main story. */
+.play-feature{display:block;overflow:hidden;margin:16px 0 25px;padding:0;border:1px solid rgba(201,255,61,.5);border-radius:15px;background:#0e1829;transition:border-color .2s,transform .2s}
+.play-feature:hover{background:#0e1829;border-color:var(--sea);transform:translateY(-2px)}
+.play-feature .pc-cover{display:block;width:100%;line-height:0;overflow:hidden;background:#07111e}
+.play-feature .pc-cover img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain}
+.play-feature .pc-content{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 23px 22px;background:linear-gradient(115deg,#162b3d,#0e1829)}
+.play-feature .pc-copy{display:block;min-width:0}
+.play-feature .pc-k{margin-bottom:10px}
+.play-feature strong{color:#fff;font-size:clamp(29px,6vw,41px)}
+.play-feature .pc-desc{display:block;max-width:650px;margin:9px 0 11px;color:#b8c8dc;font:15px/1.5 var(--sans)}
+.play-feature .pc-link{display:inline-block;color:var(--sea);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.play-feature .pc-arrow{color:var(--sea);align-self:center}
+.play-feature:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media(max-width:520px){.play-feature .pc-content{padding:17px 15px 19px;gap:12px}.play-feature .pc-arrow{font-size:28px}.play-feature .pc-desc{font-size:14px}}
+
+
+/* Week 8: seven-week season prediction leaderboard */
+.leaderboard .lb-row{grid-template-columns:36px minmax(105px,1.5fr) repeat(8,minmax(39px,1fr)) 68px 48px;min-width:780px}
+@media(max-width:560px){.leaderboard .lb-row{grid-template-columns:34px minmax(96px,1.45fr) repeat(8,45px) 62px 44px;min-width:815px}}
+.primetime-match span:nth-child(2){color:var(--bad);font-weight:700}
+
+/* Week 9 artwork preserved at original PNG dimensions. */
+.week10-postgame-art:before{content:"WEEK 10 · SEATTLE 21 · RAIDERS 13" !important}
+.week9-home-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:245px;background:radial-gradient(circle at 72% 22%,rgba(201,255,61,.24),transparent 50%),linear-gradient(120deg,#1c314b,#0a101f)!important;overflow:hidden}
+.week9-home-art:before{content:"WEEK 9 · SEATTLE 17 · ARIZONA 3";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sea);font:clamp(21px,6vw,38px)/1.1 var(--disp);text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:40px 18px}
+.week9-home-art img{position:relative;z-index:1;display:block;flex:0 0 100%;width:100%;height:auto;max-width:100%;object-fit:contain;aspect-ratio:auto}
+.week9-pending{border:1px solid rgba(201,255,61,.35);border-radius:11px;background:linear-gradient(110deg,rgba(201,255,61,.06),var(--panel));padding:17px 19px}
+.week9-pending b{display:block;color:var(--sea);font:clamp(24px,5vw,32px)/1.12 var(--disp)}
+.week9-pending small{display:block;color:var(--mute);margin-top:7px;font:11px/1.55 var(--mono)}
+.primetime-match.week9-match span:nth-child(2){color:var(--sea)}
+
+/* All-time Seahawks franchise mode feature */
+.the53-card{display:flex;flex-direction:column;gap:7px;margin:15px 0 24px;padding:clamp(18px,4.5vw,27px);border:1px solid rgba(201,255,61,.5);border-radius:13px;background:radial-gradient(340px 180px at 100% 0,rgba(201,255,61,.14),transparent 80%),linear-gradient(120deg,#172b38,#11192b);text-decoration:none;color:var(--ink);transition:border-color .18s,transform .18s}
+.the53-card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.the53-card .the53-k{font:10px var(--mono);letter-spacing:.14em;color:var(--sea)}
+.the53-card strong{font:clamp(34px,9vw,53px)/1 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.the53-card strong em{font-style:normal;color:var(--sea)}
+.the53-card .the53-desc{max-width:540px;color:#c3d0df;font:16px/1.44 var(--sans)}
+.the53-card .the53-cta{margin-top:6px;color:var(--sea);font:700 11px var(--mono);letter-spacing:.06em}
+@media(prefers-reduced-motion:reduce){.the53-card{transition:none}.the53-card:hover{transform:none}}
+.follow-line a{color:var(--sea)}
+/* Week 12: preview posts lead with the YouTube episode instead of a hero image */
+.episode-home{margin:8px 0 14px;border:1px solid #486382;border-radius:16px;overflow:hidden;background:#05080f}
+.episode-home .episode-frame{position:relative;width:100%;aspect-ratio:16/9}
+.episode-home iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.episode-home figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 15px;border-top:1px solid #2b3c55;font:11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.episode-home figcaption a{color:var(--sea);text-decoration:none}
+</style>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* 2026-11-28 redesign: top nav, wide homepage, podcast/articles/scorecard sections */
+.wrap.wide{max-width:1180px}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.topnav .logo{font-family:var(--disp);font-size:clamp(24px,5vw,30px);line-height:1;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.topnav .logo span{color:var(--sea)}
+.topnav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav .links::-webkit-scrollbar{display:none}
+.topnav .links a{padding:10px 11px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.topnav .links a:hover{color:var(--ink)}
+.topnav .links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--sea)}
+.topnav .actions{display:flex;gap:8px;align-items:center}
+.topnav .support{padding:10px 15px;border-radius:999px;border:1px solid var(--sea);color:var(--sea);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.topnav .support:hover{background:rgba(201,255,61,.1)}
+@media(max-width:420px){.topnav .actions .listen,.topnav .actions .support{padding:9px 12px;font-size:14px}}
+.topnav .listen{padding:11px 16px;border-radius:999px;background:var(--sea);color:#0a0f1c;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.topnav .links{order:3;width:100%;margin:0 -4px}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;align-items:start}
+@media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.hero-grid .episode-home{margin-top:12px}}
+.home-sec{padding-top:44px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}
+.sec-head h2{margin:0}
+.sec-head a{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sea);text-decoration:none}
+.calls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:760px){.calls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calls li{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.calls .n{font-family:var(--disp);font-size:28px;line-height:1;color:var(--sea);min-width:36px}
+.calls .t{flex:1;font-size:16px;line-height:1.35}
+.calls .st{font:10px var(--mono);letter-spacing:.08em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.pod{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+@media(min-width:900px){.pod{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}}
+.kick{font:12px var(--mono);letter-spacing:.12em;color:var(--sea);text-transform:uppercase}
+.pod p{color:#c3cde0;margin:8px 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:13px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.primary{background:var(--sea);border-color:var(--sea);color:#0a0f1c}
+.eps{display:grid;gap:8px}
+.ep{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
+a.ep:hover{border-color:var(--sea)}
+.ep .pl{width:40px;height:40px;border-radius:50%;border:1px solid var(--sea);display:flex;align-items:center;justify-content:center;flex:none}
+.ep b{display:block;font-weight:600;line-height:1.3}
+.ep small{font:11px var(--mono);color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+.soon{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--opp)}
+.art-feature{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+@media(min-width:860px){.art-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.art-feature .cover{min-height:200px;background:radial-gradient(500px 260px at 85% 10%,#1c3f50,#0e1829);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:clamp(30px,6vw,46px);color:var(--sea);text-transform:uppercase;letter-spacing:.02em}
+.art-feature .body{padding:clamp(18px,4vw,30px);display:flex;flex-direction:column;gap:8px;justify-content:center}
+.art-feature h3{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.02;text-transform:uppercase}
+.art-feature p{margin:0;color:#c3cde0}
+.score-card{margin-bottom:16px;padding:clamp(18px,4vw,26px);border:1px solid var(--line);border-radius:16px}
+.score-card h3{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.05;text-transform:uppercase;margin:0 0 6px}
+.score-card p{margin:6px 0 0;color:var(--mute)}
+.soon-big{font-family:var(--disp);font-size:clamp(36px,8vw,52px);color:var(--sea);line-height:1;text-transform:uppercase;margin-top:8px}
+.page-head{padding:34px 0 6px}
+.page-head h1{font-family:var(--disp);font-weight:400;font-size:clamp(46px,10vw,76px);line-height:.95;text-transform:uppercase;margin:6px 0 10px}
+.page-head p{color:#c3cde0;margin:0;max-width:620px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topnav" aria-label="Main">
+<a class="logo" href="/">Hawks <span>War Room</span></a>
+<div class="links"><a href="/">Game Prep</a><a href="/#podcast">Podcast</a><a href="/articles">Articles</a><a href="/archive" aria-current="page">Archive</a><a href="https://buymeacoffee.com/jessedeanrivero" target="_blank" rel="noopener noreferrer">Support</a></div>
+<a class="listen" href="https://www.youtube.com/@HawksWarRoom" target="_blank" rel="noopener noreferrer">Watch the show</a>
+</nav>
+
+<header class="page-head"><div class="kick">2026 season</div><h1>Archive</h1><p>Every game prep sheet, postgame and prediction result from this season.</p></header>
+
+<div class="gameday-label">Previous · Week 10 · Raiders postgame · Seahawks 21, Raiders 13 · November 15, 2026</div>
+<a class="week7-home-hero week9-home-art week10-postgame-art" href="/g/2026-w10-recap" aria-label="Open Seahawks at Raiders Week 10 postgame report">
+<img src="/assets/73EF16D8-7745-41FB-9CAD-231EA47D4A0E.png" alt="Week 10 Raiders game artwork, reused for the Seattle postgame report" decoding="async" loading="lazy"></a>
+<article class="primetime-lead" aria-label="Week 10 Seattle Seahawks 21 Las Vegas Raiders 13 postgame review">
+<div class="primetime-eyebrow">WEEK 10 · POSTGAME · SEATTLE 6–4 · LAS VEGAS 4–6</div>
+<div class="primetime-head">THE SECOND HALF<br><b>BELONGED TO SEATTLE.</b></div>
+<div class="primetime-match week9-match"><span>SEA 21</span><span>FINAL · NOV 15</span><span>LV 13</span></div>
+<p>After a 10–7 halftime deficit, the Hawks took over. JSN piled up 171 receiving yards, Drew Lock threw two touchdowns, and the defense finished with six sacks while allowing just 163 total yards.</p>
+<p>We graded all ten things we were watching before the game. Nine hit, one missed. The run game is progressing, but two fumbles and a scoreless fourth quarter give us work to do during the bye.</p>
+<div class="primetime-details"><span>21–13 WIN</span><span>6–4 RECORD</span><span>9 OF 10 CALLS HIT</span><span>BYE IN WEEK 11</span></div>
+<div class="hero-actions"><a href="/g/2026-w10-recap">Read My Week 10 Postgame →</a><a href="/g/2026-w10">Original Game Prep</a><button class="hero-share" type="button" id="week10-share">Send to the group chat</button></div>
+</article>
+
+<div class="gameday-label">Previous · Week 9 · Cardinals postgame review and predictions</div>
+<div class="gameday-label">Week 9 postgame · NFC West · Sunday, November 8</div>
+<a class="week7-home-hero week9-home-art" href="/g/2026-w9-recap" aria-label="Read Week 9 Seattle Seahawks 17 Arizona Cardinals 3 postgame report">
+<img src="/assets/62C4847D-A291-432F-8772-D12B04C5EF44.png" alt="Week 9 Seahawks vs Cardinals postgame hero artwork" decoding="async" fetchpriority="high" onerror="this.remove()"></a>
+<article class="primetime-lead" aria-label="Week 9 Seattle Seahawks postgame report">
+<div class="primetime-eyebrow">WEEK 9 · FINAL · NFC WEST · SEATTLE 5–4 · ARIZONA 3–6</div>
+<div class="primetime-head">BETTER.<br><b>NOT FINISHED.</b></div>
+<div class="primetime-match week9-match"><span>ARIZONA 3</span><span>FINAL · NOV 8</span><span>SEATTLE 17</span></div>
+<p>I'll take 17–3. The defense held Arizona to 198 yards, the run game found 120 yards, and Lock didn't throw a pick. That's a step forward. And AJ Barner scoring both touchdowns was fun.</p>
+<p>But after talking all week about sustainable execution, I'm not ignoring nine penalties for 83 yards. We got the win. Now we have to keep growing. We graded every one of the ten things we watched, and the crew's score picks are in.</p>
+<div class="primetime-details"><span>WIN 17–3 · SEA 5–4</span><span>8 HITS · 2 MIXED</span><span>198 ARIZONA YARDS</span><span>9 PENALTIES · 83 YARDS</span></div>
+<div class="hero-actions"><a href="/g/2026-w9-recap">Read My Week 9 Postgame →</a><a href="/g/2026-w9">Original Game Prep</a><a href="#week9-predictions">See Crew Predictions</a><button class="hero-share" type="button" id="week9-share">Send to the group chat</button></div>
+</article>
+
+
+<section class="predictions-panel" id="week9-predictions" aria-label="Week 9 Cardinals Seahawks score prediction results">
+<h2>Week 9 Prediction Results<small>Seattle 17, Arizona 3 · Jesse P. wins the week</small></h2>
+<p class="sub">All four human picks called a Seattle win. Ranked by the combined absolute miss on each team's score. Original editorial pick tracked separately.</p>
+<div class="week-picks">
+<div class="week-pick"><span>1 · Jesse P.</span><b>21–6 · 7 off</b></div>
+<div class="week-pick"><span>2 · Steve M.</span><b>17–13 · 10 off</b></div>
+<div class="week-pick"><span>3 · KC A.</span><b>24–10 · 14 off</b></div>
+<div class="week-pick"><span>4 · Barry P.</span><b>27–16 · 23 off</b></div>
+<div class="week-pick ai-model"><span>War Room editorial · separate</span><b>24–20 · 24 off</b></div>
+<div class="week-pick ai-model"><span>Group average · exact</span><b>22.25–11.25</b></div>
+</div>
+<div class="group-pick-card"><span>Week 9 winner · Jesse P.</span><strong>7 POINTS OFF</strong><small>Predicted SEA 21, ARI 6. Steve M. nailed Seattle's 17 points. Missed-week season penalty: 23 points.</small></div>
+<p class="sub" style="margin-top:12px"><a href="/g/2026-w9-recap#watch">All 10 pregame calls graded with context →</a></p>
+</section>
+<div class="gameday-label">Previous · Week 8 · Bears postgame and prediction results</div>
+<section class="predictions-panel" id="week8-predictions" aria-label="Week 8 Bears Seahawks postgame prediction results">
+<h2>Week 8 Prediction Results<small>Chicago 34, Seattle 17 · Mark P. wins the week</small></h2>
+<p class="sub">Seven crew predictions, all picking Seattle. Ranked by absolute miss in each team's final score. The original AI projection remains separate.</p>
+<div class="week-picks">
+<div class="week-pick"><span>1 · Mark P.</span><b>24–21 · 20 off</b></div>
+<div class="week-pick"><span>2 · Steve M.</span><b>24–17 · 24 off</b></div>
+<div class="week-pick"><span>3 · Barry P.</span><b>27–16 · 28 off</b></div>
+<div class="week-pick"><span>4 · KC A.</span><b>27–14 · 30 off</b></div>
+<div class="week-pick"><span>5 · Jeff C.</span><b>33–17 · 33 off</b></div>
+<div class="week-pick"><span>6 · Matt M.</span><b>23–6 · 34 off</b></div>
+<div class="week-pick"><span>7 · Jesse P.</span><b>31–13 · 35 off</b></div>
+<div class="week-pick ai-model"><span>War Room AI · Separate</span><b>24–20 · 21 off</b></div>
+<div class="week-pick ai-model"><span>Group average · Rounded</span><b>27–15 · 29 off</b></div>
+</div>
+<div class="group-pick-card"><span>Week 8 winner · Mark P.</span><strong>20 POINTS OFF</strong><small>Predicted SEA 24, CHI 21 · Actual SEA 17, CHI 34. Missed-week season penalty: 35 points.</small></div>
+<p class="sub" style="margin-top:12px"><a href="/g/2026-w8-recap#predictions">See all seven picks and the ten graded scouting calls →</a></p>
+</section>
+<div class="gameday-label">Previous · Week 7 postgame · October 25</div>
+<article class="previous-recap" aria-label="Week 7 Kansas City postgame recap"><div class="postgame-kicker">Seahawks vs. Chiefs · 20–3 win</div>
+<div class="previous-recap-title">TURNED OUT <b>THE LIGHTS.</b></div>
+<p>Seattle dismantled undefeated Kansas City, held Mahomes to 165 passing yards, and made the NFL's No. 1 offense settle for three points. Our Kenneth Walker tunnel-yardage joke lives on in the recap.</p>
+<div class="hero-actions"><a href="/g/2026-w7-recap">Read the Week 7 postgame →</a><a href="/g/2026-w7">Original Week 7 prep</a></div>
+</article>
+<section class="predictions-panel" id="week7-predictions" aria-label="Week 7 Chiefs Seahawks postgame score prediction results">
+  <h2>Week 7 Prediction Results<small>Seattle 20, Kansas City 3 · KC A. wins the week</small></h2>
+  <p class="sub">Ranked by absolute Seattle score miss plus absolute Kansas City score miss. Five crew picks submitted. The model stays separate.</p>
+  <div class="week-picks">
+    <div class="week-pick"><span>1 · KC A.</span><b>21–17 · 15 off</b></div>
+    <div class="week-pick"><span>2 · Steve M.</span><b>17–19 · 19 off</b></div>
+    <div class="week-pick"><span>3 · Jesse P.</span><b>23–20 · 20 off</b></div>
+    <div class="week-pick"><span>4 · Kendall P.</span><b>24–21 · 22 off</b></div>
+    <div class="week-pick"><span>5 · Barry P.</span><b>31–27 · 35 off</b></div>
+    <div class="week-pick ai-model"><span>War Room AI · Separate</span><b>24–23 · 24 off</b></div>
+  </div>
+  <div class="group-pick-card"><span>Week 7 winner · KC A.</span><strong>15 POINTS OFF</strong><small>Predicted SEA 21, KC 17 · Actual SEA 20, KC 3. Missed-week season penalty: 35 points.</small></div>
+  <p class="sub" style="margin-top:12px"><a href="/g/2026-w7-recap#predictions">See every prediction and all 10 pregame calls graded →</a></p>
+</section>
+<div class="gameday-label">Previous · Week 6 postgame · October 15</div>
+<article class="previous-recap" aria-label="Week 6 Denver postgame recap">
+ <div class="postgame-kicker">Seahawks at Broncos · 17–14 overtime loss</div>
+ <div class="previous-recap-title">185 MORE YARDS. <b>THREE MORE TURNOVERS.</b></div>
+ <p>Seattle held Denver to 168 yards and still lost. Read the 10 pregame calls graded, the turnovers, and Jeff C.'s winning score prediction.</p>
+ <div class="hero-actions"><a href="/g/2026-w6-recap">Week 6 postgame breakdown →</a><a href="/g/2026-w6">Original Week 6 prep</a></div>
+</article>
+<section class="predictions-panel" id="predictions" aria-label="Week 6 score prediction results">
+  <h2>Week 6 Prediction Results<small>Actual Seattle 14, Denver 17 · Jeff C. wins</small></h2>
+  <p class="sub">Ranked by total point miss: absolute Seattle error plus absolute Denver error. First and last initial only. The AI remains separate from the humans.</p>
+  <div class="week-picks">
+    <div class="week-pick"><span>1 · Jeff C.</span><b>17–14 · 6 off</b></div>
+    <div class="week-pick"><span>T-2 · Jesse P.</span><b>27–17 · 13 off</b></div>
+    <div class="week-pick"><span>T-2 · Matt M.</span><b>16–6 · 13 off</b></div>
+    <div class="week-pick"><span>4 · Barry P.</span><b>27–20 · 16 off</b></div>
+    <div class="week-pick"><span>5 · KC A.</span><b>24–10 · 17 off</b></div>
+    <div class="week-pick"><span>6 · Mark P.</span><b>28–10 · 21 off</b></div>
+    <div class="week-pick ai-model"><span>War Room AI · Separate</span><b>27–17 · 13 off</b></div>
+  </div>
+  <div class="group-pick-card"><span>Week 6 winner · Jeff C.</span><strong>6 POINTS OFF</strong><small>Predicted SEA 17, DEN 14 · Actual SEA 14, DEN 17</small></div>
+  <p class="sub" style="margin-top:12px"><a href="/g/2026-w6-recap#predictions">See each team's point error and the complete recap</a></p>
+</section>
+<div class="gameday-label">Previous · Week 5 postgame · October 11</div>
+<article class="postgame-hero">
+  <div class="w4-home-art"><img class="ready" src="/assets/hate-week-kittle.png" width="1672" height="941" fetchpriority="high" alt="49ers and Seahawks rivalry artwork"></div>
+  <div class="w4-home-copy">
+    <div class="postgame-kicker">Seahawks · Week 5 Postgame · 3-2</div>
+    <div class="w4-home-title">DIFFERENT YEAR. <b>SAME RECORD.</b></div>
+    <p>Another three-point loss. Seattle held the 49ers to 269 yards, but four giveaways led to 21 points. We graded all ten scouting calls and looked back at where this team stood after five games last season.</p>
+    <div class="hero-actions"><a href="/g/2026-w5">Read the postgame breakdown</a><button class="hero-share" id="home-share" type="button">Send to a 12</button></div>
+  </div>
+  <div class="postgame-scorebar"><span class="pg-final">Week 5 · Final</span><strong><b>SEA 29</b><i>·</i> SF 32</strong></div>
+</article>
+
+<section class="predictions-panel" id="week5-results">
+<h2>Week 5 prediction results<small>49ers 32, Seahawks 29 · Steve M. wins the week</small></h2>
+<p class="sub">Score error = missed Seattle points + missed San Francisco points. The AI stays separate from human rankings.</p>
+<div class="week-picks">
+<div class="week-pick"><span>1 · Steve M.</span><b>24–28 · 9 off</b></div>
+<div class="week-pick"><span>2 · Barry P.</span><b>27–23 · 11 off</b></div>
+<div class="week-pick"><span>3 · Jeff C.</span><b>24–23 · 14 off</b></div>
+<div class="week-pick"><span>4 · Jesse P.</span><b>27–17 · 17 off</b></div>
+<div class="week-pick"><span>5 · KC A.</span><b>24–17 · 20 off</b></div>
+<div class="week-pick"><span>6 · Kendall P.</span><b>31–3 · 31 off</b></div>
+<div class="week-pick"><span>7 · Matt M.</span><b>17–10 · 34 off</b></div>
+<div class="week-pick ai-model"><span>War Room AI · Separate</span><b>24–21 · 16 off</b></div>
+</div>
+<div class="group-pick-card"><span>Week 5 winner · Steve M.</span><strong>9 POINTS OFF</strong><small>Predicted SEA 24, SF 28 · Actual SEA 29, SF 32</small></div>
+<p class="sub" style="margin-top:12px"><a href="/g/2026-w5#predictions">See each team's point error and full postgame results</a></p>
+</section>
+<details class="previous-picks"><summary>View Week 4 score-prediction results</summary><div class="week-picks"><div class="week-pick"><span>1 · Matt M.</span><b>30–28 · 5 off</b></div><div class="week-pick"><span>2 · Jeff C.</span><b>27–20 · 6 off</b></div><div class="week-pick"><span>3 · Barry P.</span><b>30–16 · 7 off</b></div></div><p class="sub">Week 4 winner: Matt M. <a href="/g/2026-w4">Read the Chargers postgame</a>.</p></details>
+<section id="older-news">
+  <h2>Older News<small>Recent postgame coverage</small></h2>
+<div class="gameday-label">Week 4 · Postgame</div>
+<article class="postgame-hero">
+  <div class="w4-home-art">
+    <img class="ready" src="B64568C3-48F7-4322-B5B3-743231698113.png" alt="Seahawks Week 4 postgame artwork">
+  </div>
+  <div class="w4-home-copy">
+    <div class="postgame-kicker">Seahawks · Week 4 Postgame</div>
+    <div class="w4-home-title">A WIN <b>IS A WIN</b></div>
+    <p>Seattle is 3-1 after a 30-23 win over the Chargers. Four takeaways and a revived run game built a 27-6 lead. Fourteen penalties and a scoreless fourth quarter made the finish far more stressful than it needed to be.</p>
+    <div class="hero-actions">
+      <a href="g/2026-w4">Grade the 10 things + full postgame →</a>
+
+    </div>
+  </div>
+  <div class="postgame-scorebar">
+    <span class="pg-final">Final</span>
+    <strong><b>SEA 30</b><i>·</i> LAC 23</strong>
+  </div>
+</article>
+
+
+<div class="gameday-label">Week 3 · Postgame</div>
+<article class="postgame-hero">
+  <div class="postgame-hero-art wk3-postgame-art" role="img" aria-label="Week 3 Seahawks postgame artwork">
+    <div class="postgame-copy">
+      <div class="postgame-kicker">Seahawks · Week 3 Postgame</div>
+      <div class="postgame-title long"><b>JSN SHINES</b><br>IN TOUGH LOSS IN DC</div>
+      <p>Seattle outgained Washington 437–258 but three giveaways became 21 points in a 33–31 loss.</p>
+      <a href="g/2026-w3-recap">Read the postgame analysis →</a>
+    </div>
+  </div>
+  <div class="postgame-scorebar">
+    <span class="pg-final">Final</span>
+    <strong><b>SEA 31</b><i>·</i> WAS 33</strong>
+  </div>
+</article>
+
+<div class="gameday-label">Week 2 · Postgame</div>
+<article class="postgame-hero">
+  <div class="postgame-hero-art" role="img" aria-label="Jaxon Smith-Njigba celebrating after scoring against Arizona">
+    <div class="postgame-copy">
+      <div class="postgame-kicker">Seahawks · Postgame</div>
+      <div class="postgame-script">GIMME THAT BALL</div>
+      <div class="postgame-title"><b>3</b> TOUCHDOWNS</div>
+      <p>Seattle controlled possession and the game in the second half.</p>
+      <a href="g/2026-w2-recap">Read game recap →</a>
+    </div>
+  </div>
+  <div class="postgame-scorebar">
+    <span class="pg-final">Final</span>
+    <strong><b>SEA 31</b><i>·</i> ARI 7</strong>
+  </div>
+</article>
+</section>
+
+<section id="form">
+<h2>Season pulse<small>Through Week 9 · totals from final scores</small></h2>
+<div class="rec">
+<div><b>202</b><span>Points scored</span></div>
+<div><b>162</b><span>Points allowed</span></div>
+<div><b>22.4</b><span>Points / game</span></div>
+<div><b>18.0</b><span>Allowed / game</span></div>
+</div>
+<p class="sub">Seattle is 6–4 with a +48 point differential. The defense bounced back from Chicago and allowed only three points to Arizona. The Week 9 postgame is above, including the full ten-call grading.</p>
+</section>
+
+<section id="archive">
+  <h2>Every week<small>Game Prep Sheets and breakdowns</small></h2>
+  <div class="arch"><a href="/g/seahawks-vs-49ers-week-12-2026-postgame-recap"><div class="wk">Wk 12</div><div class="op">at San Francisco<i>Postgame · all 10 calls graded · crew results · Nov 29</i></div><div class="sc l">L 17-20</div></a><a href="/g/2026-w12"><div class="wk">Wk 12</div><div class="op">at San Francisco<i>Game Prep · Hate Week · episode + 10 calls · Nov 29</i></div><div class="sc">PREP</div></a><a href="/g/2026-w10-recap"><div class="wk">Wk 10</div><div class="op">at Las Vegas<i>Postgame · 9 of 10 calls graded · November 15</i></div><div class="sc w">W 21-13</div></a><a href="/g/2026-w10"><div class="wk">Wk 10</div><div class="op">at Las Vegas<i>Game Prep · Kubiak reunion · 10 calls · Nov 15</i></div><div class="sc">PREP</div></a><a href="/g/2026-w9-recap"><div class="wk">Wk 9</div><div class="op">vs Arizona<i>Postgame · 10 calls graded · crew results</i></div><div class="sc w">W 17-3</div></a><a href="/g/2026-w9"><div class="wk">Wk 9</div><div class="op">vs Arizona<i>Original pregame sheet · Nov 8</i></div><div class="sc">PREP</div></a><a href="/g/2026-w8-recap"><div class="wk">Wk 8</div><div class="op">vs Chicago<i>Postgame · all 10 calls graded</i></div><div class="sc l">L 17-34</div></a><a href="/g/2026-w8"><div class="wk">Wk 8</div><div class="op">vs Chicago<i>Monday Night Game Prep · Nov 2</i></div><div class="sc">PREP</div></a><a href="/g/2026-w7-recap"><div class="wk">Wk 7</div><div class="op">vs Kansas City<i>Postgame · shut down the No. 1 offense</i></div><div class="sc w">W 20-3</div></a><a href="/g/2026-w7"><div class="wk">Wk 7</div><div class="op">vs Kansas City<i>Original Sunday Night Game Prep</i></div><div class="sc">PREP</div></a><a href="/g/2026-w6-recap"><div class="wk">Wk 6</div><div class="op">at Denver<i>Postgame · 10 things graded</i></div><div class="sc l">L 14-17 OT</div></a><a href="/g/2026-w5"><div class="wk">Wk 5</div><div class="op">vs San Francisco<i>Hate Week postgame</i></div><div class="sc l">L 29-32</div></a><a href="g/2026-w4"><div class="wk">Wk 4</div><div class="op">vs LA Chargers<i>postgame + graded prep</i></div><div class="sc w">W 30-23</div></a><a href="g/2026-w3-recap"><div class="wk">Wk 3</div><div class="op">at Washington<i>breakdown</i></div><div class="sc l">L 31-33</div></a><a href="g/2026-w3"><div class="wk">Wk 3</div><div class="op">at Washington<i>Game Prep Sheet</i></div><div class="sc l">L 31-33</div></a><a href="g/2026-w2-recap"><div class="wk">Wk 2</div><div class="op">at Arizona<i>breakdown</i></div><div class="sc w">W 31-7</div></a><a href="g/2026-w2"><div class="wk">Wk 2</div><div class="op">at Arizona<i>Game Prep Sheet</i></div><div class="sc w">W 31-7</div></a><a href="g/2026-w1-recap"><div class="wk">Wk 1</div><div class="op">vs New England<i>breakdown</i></div><div class="sc w">W 13-10</div></a><a href="g/2026-w1"><div class="wk">Wk 1</div><div class="op">vs New England<i>Game Prep Sheet</i></div><div class="sc w">W 13-10</div></a><a href="g/2025-sb-recap"><div class="wk">Super Bowl</div><div class="op">at New England<i>breakdown</i></div><div class="sc w">W 29-13</div></a><a href="g/2025-conf-recap"><div class="wk">Conf championship</div><div class="op">vs the Rams<i>breakdown</i></div><div class="sc w">W 31-27</div></a><a href="g/2025-div-recap"><div class="wk">Divisional</div><div class="op">vs San Francisco<i>breakdown</i></div><div class="sc w">W 41-6</div></a></div>
+</section>
+
+<footer>
+  <aside class="support-card" aria-labelledby="support-title">
+  <div class="support-kicker">Enjoyed this?</div>
+  <strong id="support-title">Keep Hawks War Room independent</strong>
+  <p>If the Game Prep Sheets and breakdowns make game day better, you can buy me a coffee.</p>
+  <a class="support-link" href="https://buymeacoffee.com/jessedeanrivero" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
+</aside>
+  <p class="follow-line">Listen to the podcast on <a href="https://open.spotify.com/show/7i8dxfK6zj3DtR2g3DqttJ" target="_blank" rel="noopener noreferrer">Spotify</a> · Follow <a href="https://x.com/hawkswarroom" target="_blank" rel="noopener noreferrer">@hawkswarroom</a> on X · <a href="https://buymeacoffee.com/jessedeanrivero" target="_blank" rel="noopener noreferrer">Support Hawks War Room</a></p>
+  <p>Built from free public data: nflverse play-by-play, schedules, and rosters; plus FTN Data charting and
+  Pro Football Reference snap counts when each feed publishes. A Game Prep Sheet goes up before each game and a breakdown goes up after.</p>
+  <p>Independent fan project. Not affiliated with, endorsed by, or connected to the NFL or the Seattle Seahawks.
+  The numbers, the prep sheets, and a point of view.</p>
+</footer>
+</div>
+<script>
+const week12Share=document.getElementById('week12-share');if(week12Share){week12Share.addEventListener('click',async()=>{const url='https://www.hawkswarroom.com/g/2026-w12';try{if(navigator.share){await navigator.share({title:'Seahawks at 49ers · Week 12 | Hawks War Room',text:'Hate week. Ten things to watch, the crew picks and the episode.',url});return}}catch(e){}try{await navigator.clipboard.writeText(url);week12Share.textContent='✓ Link copied'}catch(e){prompt('Copy this link',url)}})}
+const week10Share=document.getElementById('week10-share');if(week10Share){week10Share.addEventListener('click',async()=>{const url='https://www.hawkswarroom.com/g/2026-w10-recap';try{if(navigator.share){await navigator.share({title:'Seahawks 21, Raiders 13 | Hawks War Room',text:'Seattle beat Las Vegas 21-13. The War Room graded all ten pregame calls.',url});return}}catch(e){}try{await navigator.clipboard.writeText(url);week10Share.textContent='✓ Link copied'}catch(e){prompt('Copy this link',url)}})}
+const week9Share=document.getElementById('week9-share');if(week9Share){week9Share.addEventListener('click',async()=>{const url='https://www.hawkswarroom.com/g/2026-w9-recap';try{if(navigator.share){await navigator.share({title:'BETTER. NOT FINISHED. | Hawks War Room',text:'Seattle beat Arizona 17-3. Here are our ten pregame grades and the group prediction results.',url});return}}catch(e){}try{await navigator.clipboard.writeText(url);week9Share.textContent='✓ Link copied'}catch(e){prompt('Copy this link',url)}})}
+const homeShare=document.getElementById('home-share');
+if(homeShare){
+  homeShare.addEventListener('click',async()=>{
+    const url='https://hawkswarroom.com/';
+    const shareData={title:'BETTER. NOT FINISHED. | Hawks War Room',text:'Seattle beat Arizona 17-3. The War Room graded all ten calls and the crew predictions.',url};
+    try{if(navigator.share){await navigator.share(shareData);return}}catch(e){}
+    try{await navigator.clipboard.writeText(url);homeShare.textContent='✓ Link copied'}catch(e){}
+  });
+}
+</script>
+
+</body>
+</html>
+

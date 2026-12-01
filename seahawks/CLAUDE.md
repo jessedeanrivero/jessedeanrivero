@@ -7,14 +7,14 @@ Read this whole file before every weekly preview or postgame update. Part A reco
 - **Site root:** `seahawks/` is the hawkswarroom.com site. It has its own `vercel.json` (`cleanUrls: true`). Everything else in this repo belongs to jessedeanrivero.com and other projects. Don't touch it during a Hawks update.
 - **Assets:** `seahawks/assets/` (lowercase), served at `/assets/<file>`. The handoff's `/Seahawks/assets` means this folder.
 - **Game routes:** the preview is `seahawks/g/<season>-w<N>.html`, served at `/g/2026-wN`. The postgame is a **separate** page, `seahawks/g/<season>-w<N>-recap.html`, served at `/g/2026-wN-recap`. The handoff says to put the postgame on "the same archive entry". In this repo that means the linked preview + recap pair: leave the preview page unchanged and add the recap next to it. Playoff pages use `2025-div-recap`, `2025-conf-recap` and `2025-sb-recap`.
-- **Homepage (`seahawks/index.html`) touchpoints:** meta/OG tags, the top info bar (record), `.gameday-label`, the current-game hero link, `.primetime-lead`, the helmet results strip, and the `.arch` season archive (recap and prep entries for each week). Call the Plays lives at `seahawks/calltheplays/index.html`.
+- **Site layout (redesign, 2026-11-28):** every page shares the `.topnav` menu (Game Prep `/`, Podcast `/#podcast`, Articles `/articles`, Archive `/archive`, then Support last, plus a "Watch the show" button to the YouTube channel). Homepage (`seahawks/index.html`) weekly touchpoints: meta/OG tags and `<title>`, the `.rec` info bar, the `.gameday-label`, the `.hero-grid` (this week's `.primetime-lead` + `.episode-home` embed), the `#calls` list (this week's 10 CALL lines from the game page, each marked Pending, then Hit or Miss after the game), and the `#podcast` episode list. Jesse removed the scorecard, season prediction leaderboard and helmet stack from the site on Nov 28, 2026; don't add them back unless he asks. When a new week goes up, move last week's homepage card into `seahawks/archive.html` (newest first, under the page head) and add its entries to the `.arch` list there. `seahawks/articles.html` is the Articles page; anything not written yet shows "Coming soon…". The games (Call the Plays, Build the 53) were removed from the site; their old files still sit at `calltheplays/` and `the53.html`.
 - **Data:** `seahawks/data/2026-prediction-leaderboard.json` is the season prediction leaderboard. Its scoring is the sum of absolute Seattle and opponent errors, and lowest total wins. It also has a `newcomerPolicy`: anyone who joins late gets that week's worst error for each week they missed. That is the existing rule, so follow it for the leaderboard only. Never use it to invent a pick on a game page. The only model output on file is `data/2026-w3-model.json`.
 - **Build/checks:** static HTML with no `package.json`, no build, no lint and no tests. To check a change: serve `seahawks/` locally (`python3 -m http.server`), scan for broken local `src`/`href`/`url()` references, and screenshot at desktop and phone widths with Playwright.
 - **Never touch Songstage.** Hawks War Room work must never read, change or deploy anything in Songstage: not its Vercel team (`songstages-projects`), not its projects, not its repos. Use only Jesse's personal Vercel connection (scope `jessedeanrivero-9576s-projects`).
 - **Deploy (verified 2026-11-25):** the Vercel project is `jessedeanrivero-seahawks` (`prj_tVm7CkkvdqSqZ6pLAyuzQSV2PbrW`, team `team_Ajpn9P2HlAh8xOkbNIRSiTCv`). A push to `main` deploys to production at hawkswarroom.com. A push to any other branch builds a preview deployment, which Vercel login protects. Only push to `main` when Jesse explicitly asks to go live, then fetch the live page to confirm it.
 - **Preview video (Jesse's instruction, 2026-11-28):** pregame posts lead with an embed of that week's Hawks War Room YouTube episode instead of a hero image, on both the game page and the homepage current card. Use `https://www.youtube-nocookie.com/embed/<id>?rel=0` in a 16:9 frame (see `.episode` in `g/2026-w12.html` and `.episode-home` in `index.html`), plus a "Watch on YouTube" link, and use `https://i.ytimg.com/vi/<id>/hqdefault.jpg` as the OG image. The episode transcript is source copy for Jesse's voice, the 10 calls and the crew's answers and picks. Postgame pages still use Jesse's supplied PNGs.
 - **SEO/AEO post URLs (Jesse's instruction, 2026-12-01):** new posts get descriptive slugs under `/g/`: `seahawks-vs-<opponent>-week-<N>-<season>-postgame-recap` for postgames (first one: `g/seahawks-vs-49ers-week-12-2026-postgame-recap.html`) and `seahawks-vs-<opponent>-week-<N>-<season>-preview` for previews. Use "vs" even for road games. Add a permanent redirect in `seahawks/vercel.json` from the old pattern (`/g/2026-wN-recap` or `/g/2026-wN`) so pattern links keep working. Never rename pages already published. Every new post also gets: a keyword-first `<title>` with the final score or matchup, an answer-first "The short answer" box, a visible FAQ section, and JSON-LD (`BlogPosting` + `SportsEvent` + `FAQPage`) whose answers match the visible text.
-- **Leaderboard source of truth:** the homepage `#season-board` table. `data/2026-prediction-leaderboard.json` was stale after Week 7 and was resynced on 2026-12-01 (standings plus a Week 12 entry). Update both.
+- **Prediction data:** the season leaderboard is no longer shown on the site (removed 2026-11-28). `data/2026-prediction-leaderboard.json` was resynced on 2026-12-01 with a Week 12 entry and standings through Week 12, so it stays a usable record if Jesse brings the leaderboard back. Weekly crew results still go on each recap page.
 - **Sitemap:** `seahawks/sitemap.xml` is updated by hand. Add the new game URLs every week.
 - **Not served:** `CLAUDE.md` is listed in `seahawks/.vercelignore` so these notes don't get published.
 - **Known issues found 2026-11-24 (not yet fixed):** (The sitemap gap has since been fixed.) `g/2026-w6-recap.html:37` points at `/assets/7ECBDCC0-1B68-44B9-B755-5B75E0B37CE2.png`, which isn't in the repo. `g/2026-w4.html:33` links to `/seahawks`, which doesn't exist on this domain.
@@ -135,7 +135,7 @@ Update the existing site structure, respecting its implementation:
 - Set the homepage's **current game** card and preview link.
 - Use the supplied preview hero art, or existing approved art if none is supplied.
 - Publish the full preview and 10 Things to Watch in the current game's entry.
-- Keep “Call the Plays” visible **beneath the current week's main post/card**, per the prior design decision. Reuse the existing game and its artwork. Do not replace it with an unfinished share/export widget.
+- Keep the podcast and X links (Spotify show + @hawkswarroom) in the page footers. Jesse removed the games (Call the Plays, Build the 53) from the site on Nov 28, 2026; do not bring them back without an explicit request.
 - Preserve season archives, prior game pages, historical predictions, rankings, point differential leaderboards, and other established features.
 - Update the top information bar with verified useful context such as record, standing, or rankings where the existing UI supports it. Don't invent rankings.
 - Keep share links and mobile presentation usable. Do not restore the previously removed standalone “export 10 Things” feature without an explicit request.
@@ -237,7 +237,7 @@ These are established or previously discussed site features. Verify implementati
 - Model predictions, when the model is implemented and has a real output.
 - Team record, relevant rankings, and point differential display/leaderboard.
 - “Latest from Jesse” / War Room personal commentary.
-- “Call the Plays” mini-game, including its existing Mike Macdonald and Brian Fleury choices and associated art, positioned under the current post.
+- Podcast (https://open.spotify.com/show/7i8dxfK6zj3DtR2g3DqttJ) and X (https://x.com/hawkswarroom) links in page footers.
 - Existing roster and scouting features, where implemented.
 - Shareable pages and clean mobile presentation.
 
@@ -281,7 +281,7 @@ These are established or previously discussed site features. Verify implementati
 - [ ] Correct hero PNG present at the actual asset path and displayed in the correct slots.
 - [ ] Homepage current card, score/status, headline, and game links updated.
 - [ ] Archive and other games unchanged.
-- [ ] “Call the Plays” remains accessible under the current card.
+- [ ] Podcast and X links still show in the footer.
 - [ ] Mobile/desktop layout, images, and links checked.
 - [ ] Existing tests, lint, typecheck, and production build passed where available.
 - [ ] No unintended files, secrets, or unrelated changes included.
@@ -308,7 +308,7 @@ Prepare this week's Hawks War Room preview for Seattle vs. [opponent].
 Check the official NFL week and game details. Research the current matchup.
 Write and publish the scouting breakdown and exactly 10 testable Things to Watch.
 Preserve the site's existing design, model and contributor prediction systems,
-current card, Call the Plays placement, and archive. Use the hero image I supply.
+current card, footer podcast and X links, and archive. Use the hero image I supply.
 Run checks. Give me a preview before production unless I explicitly ask you to push live.
 ```
 
