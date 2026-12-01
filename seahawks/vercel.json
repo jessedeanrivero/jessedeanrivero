@@ -6,6 +6,11 @@
       "source": "/contact",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/g/2026-w12-recap",
+      "destination": "/g/seahawks-vs-49ers-week-12-2026-postgame-recap",
+      "permanent": true
     }
   ]
 }

@@ -190,121 +190,125 @@
         "opp": 20.8
       },
       "humanPicksCount": 5
+    },
+    "12": {
+      "opponent": "San Francisco 49ers",
+      "date": "2026-11-29",
+      "status": "final",
+      "actual": {
+        "sea": 17,
+        "opp": 20
+      },
+      "predictions": {
+        "Jesse P.": {
+          "sea": 34,
+          "opp": 20
+        },
+        "Steve M.": {
+          "sea": 27,
+          "opp": 20
+        },
+        "KC A.": {
+          "sea": 24,
+          "opp": 21
+        },
+        "Mark P.": {
+          "sea": 27,
+          "opp": 24
+        }
+      },
+      "crewAverage": {
+        "sea": 28.0,
+        "opp": 21.25
+      },
+      "humanPicksCount": 4,
+      "errors": {
+        "KC A.": 8,
+        "Steve M.": 10,
+        "Mark P.": 14,
+        "Jesse P.": 17,
+        "Barry P.": 17,
+        "Jeff C.": 17,
+        "Matt M.": 17,
+        "Kendall P.": 17,
+        "Josh F.": 17,
+        "Taylor C.": 17
+      },
+      "notes": {
+        "Barry P.": "Missed Week 12, assigned that week's worst submitted error (17).",
+        "Jeff C.": "Missed Week 12, assigned that week's worst submitted error (17).",
+        "Matt M.": "Missed Week 12, assigned that week's worst submitted error (17).",
+        "Kendall P.": "Missed Week 12, assigned that week's worst submitted error (17).",
+        "Josh F.": "Missed Week 12, assigned that week's worst submitted error (17).",
+        "Taylor C.": "Missed Week 12, assigned that week's worst submitted error (17)."
+      },
+      "source": "Picks from the Hawks War Room Week 12 episode (Mark P. confirmed by Jesse as his dad)."
     }
   },
   "standings": [
     {
-      "name": "Barry P.",
-      "week2": 10,
-      "week3": 24,
-      "week4": 7,
-      "week5": 11,
-      "week6": 16,
-      "total": 68,
-      "average": 13.6,
+      "name": "Steve M.",
+      "total": 148,
+      "average": 16.4,
       "rank": 1
     },
     {
-      "name": "Jeff C.",
-      "week2": 18,
-      "week3": 33,
-      "week4": 6,
-      "week5": 14,
-      "week6": 6,
-      "total": 77,
-      "average": 15.4,
+      "name": "KC A.",
+      "total": 150,
+      "average": 16.7,
       "rank": 2
     },
     {
       "name": "Jesse P.",
-      "week2": 10,
-      "week3": 27,
-      "week4": 15,
-      "week5": 17,
-      "week6": 13,
-      "total": 82,
-      "average": 16.4,
+      "total": 161,
+      "average": 17.9,
       "rank": 3
     },
     {
-      "name": "KC A.",
-      "week2": 10,
-      "week3": 22,
-      "week4": 14,
-      "week5": 20,
-      "week6": 17,
-      "total": 83,
-      "average": 16.6,
+      "name": "Barry P.",
+      "total": 171,
+      "average": 19.0,
       "rank": 4
     },
     {
-      "name": "Steve M.",
-      "week2": 18,
-      "week3": 27,
-      "week4": 10,
-      "week5": 9,
-      "week6": 21,
-      "total": 85,
-      "average": 17,
+      "name": "Jeff C.",
+      "total": 185,
+      "average": 20.6,
       "rank": 5
     },
     {
       "name": "Matt M.",
-      "week2": 11,
-      "week3": 32,
-      "week4": 5,
-      "week5": 34,
-      "week6": 13,
-      "total": 95,
-      "average": 19,
+      "total": 204,
+      "average": 22.7,
       "rank": 6
     },
     {
-      "name": "Josh F.",
-      "week2": 13,
-      "week3": 23,
-      "week4": 15,
-      "week5": 34,
-      "week6": 21,
-      "total": 106,
-      "average": 21.2,
+      "name": "Kendall P.",
+      "total": 206,
+      "average": 22.9,
       "rank": 7
     },
     {
-      "name": "Kendall P.",
-      "week2": 8,
-      "week3": 34,
-      "week4": 15,
-      "week5": 31,
-      "week6": 21,
-      "total": 109,
-      "average": 21.8,
+      "name": "Mark P.",
+      "total": 213,
+      "average": 23.7,
       "rank": 8
     },
     {
-      "name": "Taylor C.",
-      "week2": 18,
-      "week3": 34,
-      "week4": 11,
-      "week5": 34,
-      "week6": 21,
-      "total": 118,
-      "average": 23.6,
+      "name": "Josh F.",
+      "total": 216,
+      "average": 24.0,
       "rank": 9
     },
     {
-      "name": "Mark P.",
-      "week2": 18,
-      "week3": 34,
-      "week4": 14,
-      "week5": 34,
-      "week6": 21,
-      "total": 121,
-      "average": 24.2,
+      "name": "Taylor C.",
+      "total": 228,
+      "average": 25.3,
       "rank": 10
     }
   ],
-  "lastUpdated": "2026-10-23",
-  "currentWeek": 7,
-  "standingsThroughWeek": 6
+  "lastUpdated": "2026-12-01",
+  "currentWeek": 13,
+  "standingsThroughWeek": 12,
+  "standingsNote": "Weeks 7-9 errors are recorded on the homepage leaderboard (index.html). Week 10 had no picks. Standings below match the homepage table through Week 12."
 }
