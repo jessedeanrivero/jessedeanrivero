@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Married League Playoff Machine</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#131d2d; --panel2:#1a2638; --line:#24344a;
+    --text:#eef2f7; --muted:#8fa0b7; --accent:#2ee6d6; --in:#3ddc97; --bub:#ffb627; --out:#ff5d73;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+  header{padding:22px 0 4px}
+  .kicker{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{font-size:32px;line-height:1.05;margin:8px 0 10px;font-weight:900;letter-spacing:-.02em}
+  .intro{color:#c9d3e0;margin:0}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px;font-weight:800}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .note{color:var(--muted);font-size:13px;margin-top:8px}
+
+  .auto{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .auto button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;font:inherit}
+  .auto button b{display:block;font-size:15px}
+  .auto button span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .auto button.on{border-color:var(--accent);background:rgba(46,230,214,.1)}
+  .auto button.on b{color:var(--accent)}
+  .auto .reset{grid-column:1 / -1;text-align:center;padding:10px;font-weight:700}
+
+  .wk{padding:10px 12px;background:var(--panel2);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .game{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+  .pick{border:1px solid var(--line);background:#0f1826;color:var(--text);border-radius:12px;padding:9px 6px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;line-height:1.2;text-align:center;transition:all .15s}
+  .pick small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:3px}
+  .pick.win{background:var(--in);border-color:var(--in);color:#04210f}
+  .pick.win small{color:#0b3d22}
+  .pick.lose{opacity:.35}
+  .vs{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;cursor:pointer;padding:0}
+  .vs.active{color:var(--bub);font-size:18px}
+
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:left;padding:9px 10px;font-weight:700;background:var(--panel2)}
+  td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.cut td{border-top:2px solid var(--accent)}
+  .rk{color:var(--muted);width:26px;font-variant-numeric:tabular-nums}
+  .tm{font-weight:700;font-size:15px;line-height:1.2}
+  .tm small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+  .track{height:5px;background:#0a121e;border-radius:99px;overflow:hidden;margin-top:6px;max-width:140px}
+  .fill{height:100%;border-radius:99px;transition:width .35s ease}
+  .rec{font-size:15px;color:#d6dee9}
+  .pf{font-size:13px;color:var(--muted)}
+  .pct{font-weight:800;font-size:15px}
+  @keyframes pop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .moved{display:inline-block;animation:pop .4s ease}
+  .nojs{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,182,39,.12);color:var(--bub);font-size:14px;font-weight:600}
+  footer{color:var(--muted);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">The Married League · Weeks 13 and 14</div>
+  <h1>Playoff Machine</h1>
+  <p class="intro">Pick who wins each game and see who gets in. Or let one of the buttons pick them all for you.</p>
+</header>
+
+<div class="nojs" id="nojs">Seeing this in a preview? Open it in Safari or Chrome so the buttons work.</div>
+
+<h2>Auto-pick</h2>
+<div class="auto">
+  <button id="bySOS"><b>Based on SOS</b><span>Team with the better rating wins</span></button>
+  <button id="byPF"><b>Based on PF</b><span>Team with more points wins</span></button>
+  <button class="reset" id="reset">Clear all picks</button>
+</div>
+<div class="note">SOS rating = half record, half points for. It's the same number the schedule grades use.</div>
+
+<h2>The games</h2>
+<div class="panel" id="games"><div class="wk">Week 13</div><div class="game"><button class="pick " data-w="0" data-g="0" data-t="Pollocks">The Pollocks<small>10-2</small></button><button class="vs " data-w="0" data-g="0" data-t="">vs</button><button class="pick " data-w="0" data-g="0" data-t="Kruegers">The Krueger's<small>9-3</small></button></div><div class="game"><button class="pick " data-w="0" data-g="1" data-t="Prices">CeeDee's Nutz<small>Prices · 9-3</small></button><button class="vs " data-w="0" data-g="1" data-t="">vs</button><button class="pick " data-w="0" data-g="1" data-t="Ahrens">Socks and Sandles<small>Ahrens · 5-7</small></button></div><div class="game"><button class="pick " data-w="0" data-g="2" data-t="Phillips">Kenneth Needa Walker<small>Phillips · 8-4</small></button><button class="vs " data-w="0" data-g="2" data-t="">vs</button><button class="pick " data-w="0" data-g="2" data-t="Burnsides">Mac &amp; Cheese<small>Burnsides · 3-9</small></button></div><div class="game"><button class="pick " data-w="0" data-g="3" data-t="Wolvertons">Wolverton FC<small>5-7</small></button><button class="vs " data-w="0" data-g="3" data-t="">vs</button><button class="pick " data-w="0" data-g="3" data-t="Regolis">The M&amp;M's<small>Regolis · 2-10</small></button></div><div class="game"><button class="pick " data-w="0" data-g="4" data-t="Hatchers">The Hatchers<small>5-7</small></button><button class="vs " data-w="0" data-g="4" data-t="">vs</button><button class="pick " data-w="0" data-g="4" data-t="Haighs">Nice Tets<small>Haighs · 4-8</small></button></div><div class="wk">Week 14</div><div class="game"><button class="pick " data-w="1" data-g="0" data-t="Pollocks">The Pollocks<small>10-2</small></button><button class="vs " data-w="1" data-g="0" data-t="">vs</button><button class="pick " data-w="1" data-g="0" data-t="Phillips">Kenneth Needa Walker<small>Phillips · 8-4</small></button></div><div class="game"><button class="pick " data-w="1" data-g="1" data-t="Kruegers">The Krueger's<small>9-3</small></button><button class="vs " data-w="1" data-g="1" data-t="">vs</button><button class="pick " data-w="1" data-g="1" data-t="Wolvertons">Wolverton FC<small>5-7</small></button></div><div class="game"><button class="pick " data-w="1" data-g="2" data-t="Prices">CeeDee's Nutz<small>Prices · 9-3</small></button><button class="vs " data-w="1" data-g="2" data-t="">vs</button><button class="pick " data-w="1" data-g="2" data-t="Hatchers">The Hatchers<small>5-7</small></button></div><div class="game"><button class="pick " data-w="1" data-g="3" data-t="Ahrens">Socks and Sandles<small>Ahrens · 5-7</small></button><button class="vs " data-w="1" data-g="3" data-t="">vs</button><button class="pick " data-w="1" data-g="3" data-t="Regolis">The M&amp;M's<small>Regolis · 2-10</small></button></div><div class="game"><button class="pick " data-w="1" data-g="4" data-t="Haighs">Nice Tets<small>Haighs · 4-8</small></button><button class="vs " data-w="1" data-g="4" data-t="">vs</button><button class="pick " data-w="1" data-g="4" data-t="Burnsides">Mac &amp; Cheese<small>Burnsides · 3-9</small></button></div></div>
+<div class="note">Tap a team to make them win. Tap again (or the middle) to make it a toss-up.</div>
+
+<h2 id="standHead">Standings right now</h2>
+<div class="panel">
+  <table>
+    <thead><tr><th></th><th>Team</th><th class="num">Rec</th><th class="num">Odds</th></tr></thead>
+    <tbody id="standings"><tr><td class="rk">1</td>
+      <td><div class="tm">The Pollocks<small>2,112 pts</small></div>
+      <div class="track"><div class="fill" style="width:100%;background:var(--in)"></div></div></td>
+      <td class="num rec">10-2</td>
+      <td class="num"><span class="pct " style="color:var(--in)">In</span></td></tr><tr><td class="rk">2</td>
+      <td><div class="tm">The Krueger's<small>2,366 pts</small></div>
+      <div class="track"><div class="fill" style="width:100%;background:var(--in)"></div></div></td>
+      <td class="num rec">9-3</td>
+      <td class="num"><span class="pct " style="color:var(--in)">In</span></td></tr><tr><td class="rk">3</td>
+      <td><div class="tm">CeeDee's Nutz<small>Prices · 2,259 pts</small></div>
+      <div class="track"><div class="fill" style="width:100%;background:var(--in)"></div></div></td>
+      <td class="num rec">9-3</td>
+      <td class="num"><span class="pct " style="color:var(--in)">In</span></td></tr><tr><td class="rk">4</td>
+      <td><div class="tm">Kenneth Needa Walker<small>Phillips · 2,151 pts</small></div>
+      <div class="track"><div class="fill" style="width:100%;background:var(--in)"></div></div></td>
+      <td class="num rec">8-4</td>
+      <td class="num"><span class="pct " style="color:var(--in)">In</span></td></tr><tr><td class="rk">5</td>
+      <td><div class="tm">Wolverton FC<small>2,244 pts</small></div>
+      <div class="track"><div class="fill" style="width:93.40333333333334%;background:#7fd8a8"></div></div></td>
+      <td class="num rec">5-7</td>
+      <td class="num"><span class="pct " style="color:#7fd8a8">93%</span></td></tr><tr><td class="rk">6</td>
+      <td><div class="tm">Socks and Sandles<small>Ahrens · 2,110 pts</small></div>
+      <div class="track"><div class="fill" style="width:52.42666666666667%;background:#7fd8a8"></div></div></td>
+      <td class="num rec">5-7</td>
+      <td class="num"><span class="pct " style="color:#7fd8a8">52%</span></td></tr><tr class="cut"><td class="rk">7</td>
+      <td><div class="tm">The Hatchers<small>2,015 pts</small></div>
+      <div class="track"><div class="fill" style="width:12.526666666666667%;background:var(--bub)"></div></div></td>
+      <td class="num rec">5-7</td>
+      <td class="num"><span class="pct " style="color:var(--bub)">13%</span></td></tr><tr><td class="rk">8</td>
+      <td><div class="tm">Nice Tets<small>Haighs · 2,161 pts</small></div>
+      <div class="track"><div class="fill" style="width:41.64333333333333%;background:var(--bub)"></div></div></td>
+      <td class="num rec">4-8</td>
+      <td class="num"><span class="pct " style="color:var(--bub)">42%</span></td></tr><tr><td class="rk">9</td>
+      <td><div class="tm">Mac &amp; Cheese<small>Burnsides · 1,736 pts</small></div>
+      <div class="track"><div class="fill" style="width:1%;background:var(--out)"></div></div></td>
+      <td class="num rec">3-9</td>
+      <td class="num"><span class="pct " style="color:var(--out)">&lt;1%</span></td></tr><tr><td class="rk">10</td>
+      <td><div class="tm">The M&amp;M's<small>Regolis · 1,738 pts</small></div>
+      <div class="track"><div class="fill" style="width:0%;background:var(--out)"></div></div></td>
+      <td class="num rec">2-10</td>
+      <td class="num"><span class="pct " style="color:var(--out)">Out</span></td></tr></tbody>
+  </table>
+</div>
+<div class="note" id="standNote">No picks yet. Line = playoff cut.</div>
+
+<footer>
+  Top 6 make it. Ties go to points for. Odds come from playing out every toss-up game 30,000 times using each team's scoring average, and even games you've picked still have random scores, since points for can decide a tie. Rough numbers, not Vegas.
+</footer>
+</div>
+
+<script>
+const TEAMS = {
+  Pollocks:  {name:"The Pollocks",        w:10,l:2, pf:2112.06},
+  Kruegers:  {name:"The Krueger's",       w:9, l:3, pf:2365.92},
+  Prices:    {name:"CeeDee's Nutz",       w:9, l:3, pf:2258.56},
+  Phillips:  {name:"Kenneth Needa Walker",w:8, l:4, pf:2150.88},
+  Wolvertons:{name:"Wolverton FC",        w:5, l:7, pf:2243.78},
+  Ahrens:    {name:"Socks and Sandles",   w:5, l:7, pf:2110.18},
+  Hatchers:  {name:"The Hatchers",        w:5, l:7, pf:2014.90},
+  Haighs:    {name:"Nice Tets",           w:4, l:8, pf:2160.56},
+  Burnsides: {name:"Mac & Cheese",        w:3, l:9, pf:1736.12},
+  Regolis:   {name:"The M&M's",           w:2, l:10,pf:1737.86}
+};
+const WEEKS = [
+  [["Pollocks","Kruegers"],["Prices","Ahrens"],["Phillips","Burnsides"],["Wolvertons","Regolis"],["Hatchers","Haighs"]],
+  [["Pollocks","Phillips"],["Kruegers","Wolvertons"],["Prices","Hatchers"],["Ahrens","Regolis"],["Haighs","Burnsides"]]
+];
+const IDS = Object.keys(TEAMS);
+const sub = id => TEAMS[id].name.includes(id.replace(/s$/,"")) ? "" : id;
+
+// strength rating behind the SOS grades: 50% win pct + 50% points for, each scaled 0 to 1
+const RATING = (()=>{
+  const wp=id=>TEAMS[id].w/(TEAMS[id].w+TEAMS[id].l);
+  const W=IDS.map(wp), P=IDS.map(i=>TEAMS[i].pf);
+  const n=(v,a)=>(v-Math.min(...a))/(Math.max(...a)-Math.min(...a));
+  const r={}; IDS.forEach(i=>r[i]=.5*n(wp(i),W)+.5*n(TEAMS[i].pf,P)); return r;
+})();
+
+const picks=[[null,null,null,null,null],[null,null,null,null,null]];
+let mode=null, prev={};
+
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+function simulate(){
+  const N=30000,SD=22,r=rng(20261201),cnt={},w={},p={};
+  IDS.forEach(i=>cnt[i]=0);
+  for(let k=0;k<N;k++){
+    IDS.forEach(i=>{w[i]=TEAMS[i].w;p[i]=TEAMS[i].pf;});
+    WEEKS.forEach((wk,wi)=>wk.forEach(([a,b],gi)=>{
+      let sa=TEAMS[a].pf/12+SD*gauss(r), sb=TEAMS[b].pf/12+SD*gauss(r);
+      const pk=picks[wi][gi];
+      if((pk===a&&sa<sb)||(pk===b&&sb<sa)){const t=sa;sa=sb;sb=t;}
+      p[a]+=sa;p[b]+=sb;w[sa>sb?a:b]++;
+    }));
+    IDS.slice().sort((x,y)=>(w[y]-w[x])||(p[y]-p[x])).slice(0,6).forEach(i=>cnt[i]++);
+  }
+  const o={};IDS.forEach(i=>o[i]=100*cnt[i]/N);return o;
+}
+function ranges(){
+  const lo={},hi={};IDS.forEach(i=>{lo[i]=hi[i]=TEAMS[i].w;});
+  WEEKS.forEach((wk,wi)=>wk.forEach(([a,b],gi)=>{const pk=picks[wi][gi];
+    if(pk){lo[pk]++;hi[pk]++;}else{hi[a]++;hi[b]++;}}));
+  return{lo,hi};
+}
+function status(i,R){
+  const others=IDS.filter(x=>x!==i);
+  if(others.filter(x=>R.hi[x]>=R.lo[i]).length<6) return "in";
+  if(others.filter(x=>R.lo[x]>R.hi[i]).length>=6) return "out";
+  return "alive";
+}
+function label(o,st){ if(st==="in")return"In"; if(st==="out")return"Out"; if(o<0.5)return"<1%"; if(o>99.5)return">99%"; return Math.round(o)+"%"; }
+function color(o,st){ return st==="in"?"var(--in)":st==="out"?"var(--out)":o>=50?"#7fd8a8":o>=5?"var(--bub)":"var(--out)"; }
+
+function renderGames(){
+  const box=document.getElementById("games"); box.innerHTML="";
+  WEEKS.forEach((wk,wi)=>{
+    const h=document.createElement("div"); h.className="wk"; h.textContent="Week "+(13+wi); box.appendChild(h);
+    wk.forEach(([a,b],gi)=>{
+      const pk=picks[wi][gi], d=document.createElement("div"); d.className="game";
+      const btn=id=>`<button class="pick ${pk===id?"win":pk?"lose":""}" data-w="${wi}" data-g="${gi}" data-t="${id}">${TEAMS[id].name}<small>${sub(id)?sub(id)+" · ":""}${TEAMS[id].w}-${TEAMS[id].l}</small></button>`;
+      d.innerHTML=btn(a)+`<button class="vs ${pk?"active":""}" data-w="${wi}" data-g="${gi}" data-t="">${pk?"↺":"vs"}</button>`+btn(b);
+      box.appendChild(d);
+    });
+  });
+  box.querySelectorAll("button[data-g]").forEach(el=>el.onclick=()=>{
+    const wi=+el.dataset.w,g=+el.dataset.g,t=el.dataset.t||null;
+    picks[wi][g]=(t&&picks[wi][g]===t)?null:t;
+    setMode(null); renderGames(); renderTable();
+  });
+}
+
+function renderTable(){
+  const odds=simulate(),R=ranges(),rec={};
+  IDS.forEach(i=>rec[i]={w:TEAMS[i].w,l:TEAMS[i].l});
+  WEEKS.forEach((wk,wi)=>wk.forEach(([a,b],gi)=>{const pk=picks[wi][gi];if(pk){rec[pk].w++;rec[pk===a?b:a].l++;}}));
+  const pct=i=>rec[i].w/(rec[i].w+rec[i].l);
+  const order=IDS.slice().sort((x,y)=>(pct(y)-pct(x))||(odds[y]-odds[x])||(TEAMS[y].pf-TEAMS[x].pf));
+  const tb=document.getElementById("standings"); tb.innerHTML="";
+  order.forEach((i,n)=>{
+    const st=status(i,R),o=odds[i],c=color(o,st),moved=prev[i]!==undefined&&Math.abs(prev[i]-o)>=1;
+    const tr=document.createElement("tr"); if(n===6)tr.className="cut";
+    tr.innerHTML=`<td class="rk">${n+1}</td>
+      <td><div class="tm">${TEAMS[i].name}<small>${sub(i)?sub(i)+" · ":""}${TEAMS[i].pf.toLocaleString(undefined,{maximumFractionDigits:0})} pts</small></div>
+      <div class="track"><div class="fill" style="width:${st==="in"?100:st==="out"?0:Math.max(o,1)}%;background:${c}"></div></div></td>
+      <td class="num rec">${rec[i].w}-${rec[i].l}</td>
+      <td class="num"><span class="pct ${moved?"moved":""}" style="color:${c}">${label(o,st)}</span></td>`;
+    tb.appendChild(tr);
+  });
+  prev=odds;
+  const made=picks.flat().filter(Boolean).length;
+  document.getElementById("standHead").textContent = made===10?"Final standings (if it plays out like this)":made?"Standings with your picks":"Standings right now";
+  document.getElementById("standNote").textContent = made===10
+    ? "All 10 games picked. Line = playoff cut. Odds under 100% mean it comes down to points."
+    : made ? `${made} of 10 games picked. Line = playoff cut.` : "No picks yet. Line = playoff cut.";
+}
+
+function setMode(m){ mode=m; document.getElementById("bySOS").classList.toggle("on",m==="sos"); document.getElementById("byPF").classList.toggle("on",m==="pf"); }
+function autoPick(m){
+  WEEKS.forEach((wk,wi)=>wk.forEach(([a,b],gi)=>{
+    const va=m==="sos"?RATING[a]:TEAMS[a].pf, vb=m==="sos"?RATING[b]:TEAMS[b].pf;
+    picks[wi][gi]=va>=vb?a:b;
+  }));
+  setMode(m); renderGames(); renderTable();
+  document.getElementById("standHead").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("bySOS").onclick=()=>autoPick("sos");
+document.getElementById("byPF").onclick=()=>autoPick("pf");
+document.getElementById("reset").onclick=()=>{picks.forEach(w=>w.fill(null));setMode(null);renderGames();renderTable();};
+
+document.getElementById("nojs").style.display="none";
+renderGames(); renderTable();
+</script>
+
+
+</body></html>
