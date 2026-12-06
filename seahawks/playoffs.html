@@ -140,6 +140,46 @@ details.quiet[open] summary::after{content:"–"}
 .wknav button{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:10px 16px;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .wknav button:disabled{opacity:0;pointer-events:none}
 
+/* how-to + pick zone */
+.howto{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.howto li{counter-increment:s;position:relative;padding:3px 0 0 44px;min-height:30px;font-size:17px;color:#d6dced;line-height:1.45}
+.howto li::before{content:counter(s);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#0a0f1c;font-family:var(--disp);font-size:18px}
+.howto b{color:#fff}
+.roottag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:rgba(201,255,61,.16);color:var(--sea);vertical-align:2px}
+.toolnote{font-size:14px;color:var(--dim);margin:8px 2px 0}
+.pickzone{padding-top:26px}
+.wkhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px;flex-wrap:wrap}
+.wkhead b{font-family:var(--disp);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.wkhead span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);margin-top:5px;text-transform:uppercase}
+.wkhead span i{font-style:normal;color:var(--sea)}
+.wkhead button{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 14px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wkhead button:hover{border-color:var(--mute);color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:1fr;gap:0 10px}
+@media(min-width:700px){.ggrid{grid-template-columns:1fr 1fr}}
+.wknav button.next{background:var(--sea);color:#0a0f1c;border-color:var(--sea);font-weight:500}
+/* your result */
+.yours{margin-top:6px;padding:20px;border:1px solid rgba(201,255,61,.5);border-radius:14px;background:radial-gradient(600px 220px at 100% 0,rgba(201,255,61,.13),transparent 65%),var(--panel)}
+.yours .kicker{margin-bottom:8px}
+.yours .big{font-family:var(--disp);font-weight:400;font-size:clamp(40px,11vw,64px);line-height:.95;text-transform:uppercase;color:var(--sea)}
+.yours .big span{color:var(--ink)}
+.yours p{margin:10px 0 0;color:#d6dced;font-size:17px}
+.yours p b{color:#fff}
+.prog{height:6px;background:#0b1322;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:var(--sea);border-radius:99px;transition:width .3s ease}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chips span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:var(--bg2)}
+.chips span.w{border-color:rgba(121,232,122,.5);color:var(--good)}
+.chips span.l{border-color:rgba(255,123,114,.45);color:var(--bad)}
+.yours .go{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.nerd{margin-top:64px;padding-top:30px;border-top:1px dashed var(--line)}
+.nerd h2{font-size:clamp(40px,11vw,62px);margin-top:8px}
+#scenarios .scen{margin:12px 0 14px}
+#scBody td{font-size:14px}
+#scBody .g b{font-family:var(--disp);font-weight:400;font-size:18px;letter-spacing:.02em}
+#scBody .g span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.04em}
+#scBody .best{color:var(--good)}
+#scBody tr.me td{background:rgba(201,255,61,.07)}
+
 /* standings */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0 12px}
 .seg button{border:0;background:transparent;padding:8px 16px;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute)}
@@ -204,10 +244,39 @@ footer p{margin:8px 0}
 </nav>
 
 <header class="brand">
-  <div class="kicker">2026 season · Week by week to Week 18</div>
+  <div class="kicker">2026 season · Every game to Week 18</div>
   <h1>Seahawks <span>Playoff Machine</span></h1>
-  <p>Pick every game from here to the end of the season and watch what it does to Seattle's shot at January.</p>
+  <p>You pick who wins every game from here to the end of the season. We'll tell you where the Seahawks end up.</p>
 </header>
+
+<ol class="howto">
+  <li><b>Pick a week.</b> You start on this week. The tabs jump ahead.</li>
+  <li><b>Tap the team you think wins.</b> Tap it again to undo. <span class="roottag">Root</span> marks the result that helps Seattle.</li>
+  <li><b>See where the Hawks land.</b> Your result shows up right under the games. At the bottom, we'll get nerdy.</li>
+</ol>
+
+<div class="tools" role="group" aria-label="Quick picks">
+  <button id="tFav" type="button">Favorites win</button>
+  <button id="tOut" type="button">Hawks win out</button>
+  <button id="tClear" type="button">Clear picks</button>
+  <button id="tShare" class="share" type="button">Share my picks</button>
+</div>
+<p class="toolnote">In a hurry? Let the favorites win everything or give Seattle every game, then flip the ones you disagree with.</p>
+
+<section id="weeks" class="pickzone">
+  <div class="tabs" id="tabs" role="tablist" aria-label="NFL weeks"></div>
+  <div id="weekview"></div>
+</section>
+
+<section id="result" aria-live="polite">
+  <div class="yours" id="yours"></div>
+</section>
+
+<div class="nerd" id="nerd">
+  <div class="kicker">Okay. Let's get nerdy.</div>
+  <h2>The numbers</h2>
+  <p class="sub">The odds, this week's scenarios, what each record gets Seattle, and the full playoff picture with every tiebreaker.</p>
+</div>
 
 <div class="rec" id="bar" aria-live="polite">
   <div><b id="bRec">6-5</b><span>Record</span></div>
@@ -223,12 +292,15 @@ footer p{margin:8px 0}
   <noscript><p>Turn on JavaScript to run the odds and pick the games yourself.</p></noscript>
 </div>
 
-<div class="tools" role="group" aria-label="Quick picks">
-  <button id="tFav" type="button">Favorites win</button>
-  <button id="tOut" type="button">Hawks win out</button>
-  <button id="tClear" type="button">Clear picks</button>
-  <button id="tShare" class="share" type="button">Share my picks</button>
-</div>
+<section id="scenarios">
+  <h2>Week <span id="scW">13</span> scenarios<small>Who to root for, and how much it matters</small></h2>
+  <div class="scen" id="scen"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Game</th><th class="num">Hawks odds if…</th><th class="num">…or if</th><th class="num hide-s">Swing</th></tr></thead>
+    <tbody id="scBody"></tbody>
+  </table></div>
+  <p class="tblnote">Seattle's playoff odds when each team wins, with your other picks kept. Green = the result to root for. Change weeks with the tabs up top.</p>
+</section>
 
 <section id="path">
   <h2>What each record gets you<small>Seattle's final record vs. how often it makes the playoffs</small></h2>
@@ -236,13 +308,6 @@ footer p{margin:8px 0}
   <div class="ladder" id="ladder"></div>
   <h3>The road</h3>
   <div class="road" id="road"></div>
-</section>
-
-<section id="weeks">
-  <h2>Week by week<small>Pick the winners, see the scenarios</small></h2>
-  <p class="sub">Tap a team to make them win. Tap again to undo. <b style="color:var(--sea)">Root</b> marks the result that helps Seattle most.</p>
-  <div class="tabs" id="tabs" role="tablist" aria-label="NFL weeks"></div>
-  <div id="weekview"></div>
 </section>
 
 <section id="standings">
@@ -264,7 +329,7 @@ footer p{margin:8px 0}
   <h2>How it works</h2>
   <details class="faq"><summary>How are the Seahawks' playoff odds calculated?</summary><p>Every game you haven't picked is played out 20,000 times. Each team gets a strength rating from its point differential in games already played, pulled toward average, plus a small home-field edge. After each simulated season the NFL's division and wild-card tiebreakers set the seven NFC and seven AFC seeds. The odds are how often a team made it.</p></details>
   <details class="faq"><summary>Which tiebreakers does the Playoff Machine use?</summary><p>The NFL's order: for division ties, head-to-head, division record, common games, conference record, strength of victory, then strength of schedule. For wild-card ties, only the top team from each division is compared, then head-to-head (a sweep for three or more teams), conference record, common games (minimum four), strength of victory and strength of schedule. Point differential and a coin flip settle anything left.</p></details>
-  <details class="faq"><summary>What does "Root" mean on a game?</summary><p>For every game you haven't picked, the simulation compares Seattle's playoff odds when each side wins. "Root" goes on the side that leaves the Hawks better off, and the line under the game shows both numbers. Games that move Seattle's odds by less than a point go in the "barely matters" list.</p></details>
+  <details class="faq"><summary>What does "Root" mean on a game?</summary><p>For every game you haven't picked, the simulation compares Seattle's playoff odds when each side wins. "Root" goes on the side that leaves the Hawks better off, as long as it moves their odds by at least a point. The scenarios table above shows both numbers.</p></details>
   <details class="faq"><summary>Is this an official NFL playoff tool?</summary><p>No. Hawks War Room is an independent fan project. Results come from ESPN's public scoreboard, and the odds are a rough simulation, not betting lines or official clinching scenarios.</p></details>
   <details class="faq"><summary>What do "Clinched" and "Eliminated" mean here?</summary><p>They only show when the win totals alone guarantee it, before any tiebreaker. The real clinch can come earlier than this page says. It never comes later.</p></details>
 </section>
@@ -283,8 +348,8 @@ footer p{margin:8px 0}
 </div>
 
 <div class="dock" id="dock" aria-hidden="true"><div>
-  <div><div class="t">Hawks playoff odds</div><span><b id="dOdds">…</b> &nbsp;<span id="dSeed"></span></span></div>
-  <a href="#standings">Standings ↓</a>
+  <div><div class="t">Your Hawks</div><span><b id="dOdds">…</b> &nbsp;<span id="dSeed"></span></span></div>
+  <a href="#result">Your result ↓</a>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -401,10 +466,10 @@ function runExtra(){
   const job={id:"x"+(++exId),picks:picksByK(),n:0,focus:eng.ix[FOCUS],extra:[sc.best,sc.worst],en:EXTRA};
   extra={week:curWeek,pending:true};
   if(worker){ worker.postMessage({job}); pending={id:job.id,week:curWeek}; }
-  else { extra={week:curWeek,vals:job.extra.map(p=>eng.simulate(p,{n:3000,focus:job.focus}).focusMade)}; renderWeek(); }
+  else { extra={week:curWeek,vals:job.extra.map(p=>eng.simulate(p,{n:3000,focus:job.focus}).focusMade)}; renderScenarios(); }
 }
 function onResult(o){
-  if(typeof o.id==="string"){ if(!pending||o.id!==pending.id) return; extra={week:pending.week,vals:o.extra}; pending=null; renderWeek(); return; }
+  if(typeof o.id==="string"){ if(!pending||o.id!==pending.id) return; extra={week:pending.week,vals:o.extra}; pending=null; renderScenarios(); return; }
   if(o.id!==reqId) return;
   if(o.base) baseRes=o.base; else if(!Object.keys(picks).length&&o.main) baseRes=o.main;
   res=o.main; extra=null;
@@ -430,7 +495,7 @@ function openGames(w){ return data.games.map((g,k)=>({g,k})).filter(x=>x.g.w===w
 function swing(k){ const im=res&&res.impact[k]; if(!im||im.home==null||im.away==null) return null; return im.home-im.away; }
 
 /* ---------- rendering ---------- */
-function renderAll(){ renderBar(); renderShort(); renderLadder(); renderTabs(); renderWeek(); renderStandings(); }
+function renderAll(){ renderBar(); renderShort(); renderLadder(); renderTabs(); renderWeek(); renderResult(); renderScenarios(); renderStandings(); }
 
 function renderBar(){
   const S=current(), sea=eng.ix[FOCUS];
@@ -446,8 +511,8 @@ function renderBar(){
   const ct=eng.certainty(picksByK(),1)[FOCUS];
   $("bDiv").textContent=res?pct(res.div[sea],ct.div==="out"):"…";
   $("bOdds").textContent=res?pct(res.made[sea],ct.playoff==="out"):"…";
-  $("dOdds").textContent=res?pct(res.made[sea]):"…";
-  $("dSeed").textContent=`${recStr(S,sea)}${anyPicks()?" with your picks":` · ${ord(seed)} in NFC`}`;
+  $("dOdds").textContent=recStr(S,sea);
+  $("dSeed").textContent=res?`${pct(res.made[sea],ct.playoff==="out")} to make the playoffs`:"";
   $("tClear").disabled=!n;
   if(n) $("standSub").textContent=n===open?"Final standings with your picks":`With your ${n} of ${open} picks (unpicked games not counted yet)`; else $("standSub").textContent="Standings right now, odds from 20,000 simulated seasons";
 }
@@ -498,7 +563,7 @@ function renderTabs(){
     const gs=openGames(w).filter(x=>x.g.hs==null), done=gs.every(x=>picks[x.g.id]);
     return `<button role="tab" type="button" aria-selected="${w===curWeek}" data-w="${w}">Week ${w}${done?'<span class="dot" title="All picked"></span>':""}<small>${weekRange(w)}</small></button>`;
   }).join("");
-  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ curWeek=+b.dataset.w; renderTabs(); renderWeek(); runExtra(); });
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ selectWeek(+b.dataset.w,false); });
 }
 
 function weekScenario(){
@@ -515,8 +580,7 @@ function weekScenario(){
 
 function gameCard(x, opts){
   const g=x.g, k=x.k, pk=picks[g.id], final=g.hs!=null;
-  const p=eng.homeWinProb(k), s=final?null:swing(k), im=res&&res.impact[k];
-  const isSea=g.h===FOCUS||g.a===FOCUS;
+  const s=final?null:swing(k), isSea=g.h===FOCUS||g.a===FOCUS;
   const rootSide=(!isSea&&s!=null&&Math.abs(s)>=1)?(s>0?"h":"a"):null;
   const S=opts.S;
   const btn=(side)=>{
@@ -524,19 +588,18 @@ function gameCard(x, opts){
     const cls=["tm"]; let extraHtml="";
     if(final){ cls.push("final"); const won=side==="h"?g.hs>g.as:g.as>g.hs; cls.push(won?"won":"lost"); extraHtml=`<span class="sc">${side==="h"?g.hs:g.as}</span>`; }
     else{ if(pk===side) cls.push("win"); else if(pk) cls.push("lose"); if(rootSide===side||(isSea&&t===FOCUS)) cls.push("root"); }
-    const wp=side==="h"?p:1-p;
     return `<button type="button" class="${cls.join(" ")}" style="--c:${data.teams[t].color}" ${final?"disabled":""} data-id="${g.id}" data-s="${side}" aria-pressed="${pk===side}">
-      <b>${t}</b><span class="nm">${esc(teamName(t))} · ${recStr(S,i)}</span>${final?"":`<span class="wp">${pk===side?"Your pick":Math.round(wp*100)+"% to win"}</span>`}${extraHtml}</button>`;
+      <b>${t}</b><span class="nm">${esc(teamName(t))} · ${recStr(S,i)}</span>${pk===side?`<span class="wp">Your pick</span>`:""}${extraHtml}</button>`;
   };
-  let imp="";
-  if(!final&&!pk&&im&&im.home!=null&&im.away!=null&&(isSea||Math.abs(s)>=1)){
-    const hb=s>0, H=`<span class="${hb?"best":""}">${g.h} win: <b>${pct(im.home)}</b></span>`, A=`<span class="${!hb?"best":""}">${g.a} win: <b>${pct(im.away)}</b></span>`;
-    imp=`<div class="imp"><span>Hawks odds if</span>${A}${H}</div>`;
-  }
   const meta=final?`Final · ${fmtDay(g.d)}`:`${fmtKick(g.d)}${g.tv?" · "+esc(g.tv):""}${g.n?" · Neutral site":""}`;
-  const sw=(!final&&s!=null&&Math.abs(s)>=1&&!pk)?`<span class="sw">${Math.abs(s)>=9.5?Math.round(Math.abs(s)):Math.abs(s).toFixed(1)}-pt swing</span>`:"";
-  return `<div class="game ${isSea?"sea":""}"><div class="gmeta"><span>${meta}</span>${sw}</div>
-    <div class="gpick">${btn("a")}<button type="button" class="mid ${pk?"on":""}" ${final||!pk?"disabled":""} data-id="${g.id}" data-s="" aria-label="Clear pick">${pk?"↺":"@"}</button>${btn("h")}</div>${imp}</div>`;
+  return `<div class="game ${isSea?"sea":""}"><div class="gmeta"><span>${meta}</span></div>
+    <div class="gpick">${btn("a")}<button type="button" class="mid ${pk?"on":""}" ${final||!pk?"disabled":""} data-id="${g.id}" data-s="" aria-label="Clear pick">${pk?"↺":"@"}</button>${btn("h")}</div></div>`;
+}
+
+function openWeeks(){ return [...new Set(data.games.filter(g=>g.hs==null).map(g=>g.w))].sort((a,b)=>a-b); }
+function selectWeek(w, scroll){
+  curWeek=w; renderTabs(); renderWeek(); renderScenarios(); runExtra();
+  if(scroll) $("weeks").scrollIntoView({behavior:"smooth"});
 }
 
 function renderWeek(){
@@ -546,31 +609,95 @@ function renderWeek(){
   const S=eng.evaluate(eng.marginsWithPicks(before));
   const seaRow=rows.find(x=>x.g.h===FOCUS||x.g.a===FOCUS);
   const rest=rows.filter(x=>x!==seaRow);
-  const open=rest.filter(x=>x.g.hs==null), finals=rest.filter(x=>x.g.hs!=null);
-  const matters=open.filter(x=>{ if(picks[x.g.id]) return true; const s=swing(x.k); return s==null||Math.abs(s)>=1; })
-    .sort((a,b)=>Math.abs(swing(b.k)||0)-Math.abs(swing(a.k)||0));
-  const quiet=open.filter(x=>!matters.includes(x));
+  // games that move Seattle's odds most come first
+  const open=rest.filter(x=>x.g.hs==null).sort((a,b)=>Math.abs(swing(b.k)||0)-Math.abs(swing(a.k)||0));
+  const finals=rest.filter(x=>x.g.hs!=null);
   const playing=new Set(); rows.forEach(x=>{playing.add(x.g.h);playing.add(x.g.a);});
   const byes=Object.keys(data.teams).filter(t=>!playing.has(t)).sort();
+  const toPick=rows.filter(x=>x.g.hs==null), picked=toPick.filter(x=>picks[x.g.id]).length, left=toPick.length-picked;
 
-  let h=`<div class="scen" id="scen">${scenarioHtml(w,seaRow)}</div>`;
-  h+=`<h3>${seaRow?"Seattle's game":"Seattle is on bye"}</h3>`;
-  if(seaRow) h+=gameCard(seaRow,{S});
-  if(matters.length){ h+=`<h3>Games that matter to Seattle</h3>`+matters.map(x=>gameCard(x,{S})).join(""); }
-  if(quiet.length){ h+=`<details class="quiet"><summary>Barely matters to Seattle (${quiet.length})</summary>${quiet.map(x=>gameCard(x,{S})).join("")}</details>`; }
+  let h=`<div class="wkhead"><div><b>Week ${w}</b><span>${weekRange(w)} · ${left?`<i>${picked} of ${toPick.length}</i> picked`:`<i>All ${toPick.length} picked</i>`}</span></div>${left?`<button type="button" id="wkFav">Favorites for the rest</button>`:""}</div>`;
+  if(seaRow) h+=gameCard(seaRow,{S}); else h+=`<p class="sub">Seattle is on bye this week. Pick the rest and see who helps.</p>`;
+  h+=`<div class="ggrid">${open.map(x=>gameCard(x,{S})).join("")}</div>`;
   if(finals.length){ h+=`<details class="quiet"><summary>Already played (${finals.length})</summary>${finals.map(x=>gameCard(x,{S})).join("")}</details>`; }
   if(byes.length) h+=`<p class="byes">On bye: ${byes.join(", ")}</p>`;
-  const weeks=[...new Set(data.games.filter(g=>g.hs==null).map(g=>g.w))].sort((a,b)=>a-b), i=weeks.indexOf(w);
-  h+=`<div class="wknav"><button type="button" id="wPrev" ${i<=0?"disabled":""}>← Week ${weeks[i-1]||""}</button><button type="button" id="wNext" ${i>=weeks.length-1?"disabled":""}>Week ${weeks[i+1]||""} →</button></div>`;
+  const weeks=openWeeks(), i=weeks.indexOf(w), last=i>=weeks.length-1;
+  h+=`<div class="wknav"><button type="button" id="wPrev" ${i<=0?"disabled":""}>← Week ${weeks[i-1]||""}</button>${last?`<button type="button" id="wDone" class="${left?"":"next"}">See your result ↓</button>`:`<button type="button" id="wNext" class="${left?"":"next"}">Week ${weeks[i+1]} →</button>`}</div>`;
   $("weekview").innerHTML=h;
   $("weekview").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>setPick(b.dataset.id,b.dataset.s||null));
-  const go=d=>{ curWeek=weeks[i+d]; renderTabs(); renderWeek(); runExtra(); $("weeks").scrollIntoView({behavior:"smooth"}); };
-  if($("wPrev")) $("wPrev").onclick=()=>go(-1);
-  if($("wNext")) $("wNext").onclick=()=>go(1);
+  if($("wPrev")) $("wPrev").onclick=()=>selectWeek(weeks[i-1],true);
+  if($("wNext")) $("wNext").onclick=()=>selectWeek(weeks[i+1],true);
+  if($("wDone")) $("wDone").onclick=()=>$("result").scrollIntoView({behavior:"smooth"});
+  if($("wkFav")) $("wkFav").onclick=()=>{ toPick.forEach(x=>{ if(!picks[x.g.id]) picks[x.g.id]=eng.expMargin(x.k)>=0?"h":"a"; }); changed(); toast(`Week ${w}: favorites for the rest`); };
+}
+
+// plain-language result right under the picker
+function renderResult(){
+  const S=current(), sea=eng.ix[FOCUS], rec=recStr(S,sea);
+  const open=data.games.filter(g=>g.hs==null), n=open.filter(g=>picks[g.id]).length, all=n===open.length&&n>0;
+  const mine=data.games.filter(g=>g.hs==null&&(g.h===FOCUS||g.a===FOCUS));
+  const chips=mine.map(g=>{ const home=g.h===FOCUS, opp=home?g.a:g.h, pk=picks[g.id]; const r=pk?((pk==="h")===home?"w":"l"):"";
+    return `<span class="${r}">Wk ${g.w} ${home?"vs":"@"} ${opp} · ${r?r.toUpperCase():"?"}</span>`; }).join("");
+  const ct=eng.certainty(picksByK(),1)[FOCUS];
+  let big, lines=[];
+  if(all){
+    const sd=eng.seedConference(S,1,7), seed=sd.seeds.indexOf(sea)+1;
+    if(seed===1){ big=`${rec} <span>· No. 1 seed</span>`; lines.push(`The Seahawks take the NFC's top seed and a <b>first-round bye</b>. Everyone else comes through Lumen Field.`); }
+    else if(seed>0){
+      const oppSeed=9-seed, opp=eng.ids[sd.seeds[oppSeed-1]], home=seed<oppSeed;
+      big=`${rec} <span>· In as No. ${seed}</span>`;
+      lines.push(`Wild Card weekend: <b>${home?"vs.":"at"} the ${esc(teamName(opp))}</b> (No. ${oppSeed})${home?" at Lumen Field":""}.`);
+      if(seed<=4) lines.push(`That's an <b>NFC West title</b>.`);
+    } else {
+      const full=eng.seedConference(S,1,16), pos=full.seeds.indexOf(sea)+1, w7=eng.ids[full.seeds[6]];
+      big=`${rec} <span>· Out</span>`;
+      lines.push(`Seattle finishes <b>${ord(pos)} in the NFC</b>. The ${esc(teamName(w7))} take the last spot.${full.why[full.seeds[6]]&&S.W[full.seeds[6]]===S.W[sea]?` They win the tiebreaker on ${esc(full.why[full.seeds[6]].toLowerCase())}.`:""}`);
+    }
+  } else {
+    const seaDone=mine.length&&mine.every(g=>picks[g.id]);
+    big=`${rec}${n&&!seaDone?" <span>so far</span>":""}`;
+    lines.push(!n?`Seattle is ${rec} right now. Start picking and this fills in.`
+      :seaDone?`That's Seattle's final record with your picks. Pick the other <b>${open.length-n}</b> games to lock in the seed and the Wild Card opponent.`
+      :`You've picked <b>${n} of ${open.length}</b> games. Pick them all to lock in Seattle's seed and Wild Card opponent.`);
+    if(res&&n) lines.push(`With your picks so far, the Hawks make the playoffs <b>${pct(res.made[sea],ct.playoff==="out")}</b> of the time.`);
+  }
+  if(ct.playoff==="clinched"&&!all) lines.push(`<b>Clinched:</b> your picks already guarantee a playoff spot.`);
+  if(ct.playoff==="out"&&!all) lines.push(`<b>Eliminated:</b> no way in with these picks.`);
+  $("yours").innerHTML=`<div class="kicker">Your Seahawks</div><div class="big">${big}</div>${lines.map(l=>`<p>${l}</p>`).join("")}
+    ${all?"":`<div class="prog"><i style="width:${open.length?100*n/open.length:0}%"></i></div>`}<div class="chips">${chips}</div>
+    <a class="go" href="#nerd">Get nerdy ↓</a>`;
+}
+
+function weekScenario(){
+  if(!res) return null;
+  const w=curWeek, rows=openGames(w).filter(x=>x.g.hs==null);
+  const seaG=rows.find(x=>x.g.h===FOCUS||x.g.a===FOCUS);
+  const others=rows.filter(x=>x!==seaG&&!picks[x.g.id]).map(x=>({...x,s:swing(x.k)})).filter(x=>x.s!=null&&Math.abs(x.s)>=1).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s)).slice(0,5);
+  if(!others.length&&(!seaG||picks[seaG.g.id])) return {seaG,others,best:null};
+  const base=picksByK(), best=Object.assign({},base), worst=Object.assign({},base);
+  if(seaG&&!picks[seaG.g.id]){ const h=seaG.g.h===FOCUS; best[seaG.k]=h?"h":"a"; worst[seaG.k]=h?"a":"h"; }
+  others.forEach(x=>{ best[x.k]=x.s>0?"h":"a"; worst[x.k]=x.s>0?"a":"h"; });
+  return {seaG,others,best,worst};
+}
+
+function renderScenarios(){
+  const w=curWeek, rows=openGames(w).filter(x=>x.g.hs==null);
+  $("scW").textContent=w;
+  $("scen").innerHTML=scenarioHtml(w, openGames(w).find(x=>x.g.h===FOCUS||x.g.a===FOCUS));
+  const fmtS=v=>Math.abs(v)>=9.5?Math.round(Math.abs(v)):Math.abs(v).toFixed(1);
+  const list=rows.map(x=>({...x,s:swing(x.k)})).sort((a,b)=>{ const sa=(a.g.h===FOCUS||a.g.a===FOCUS)?1e9:Math.abs(a.s||0), sb=(b.g.h===FOCUS||b.g.a===FOCUS)?1e9:Math.abs(b.s||0); return sb-sa; });
+  $("scBody").innerHTML=list.map(x=>{
+    const g=x.g, im=res&&res.impact[x.k], pk=picks[g.id], me=g.h===FOCUS||g.a===FOCUS;
+    const gl=`<td class="g"><b>${g.a} @ ${g.h}</b><span>${fmtKick(g.d)}</span></td>`;
+    if(pk) return `<tr class="${me?"me":""}">${gl}<td class="num" colspan="2">Your pick: ${pk==="h"?g.h:g.a}</td><td class="num hide-s">—</td></tr>`;
+    if(!im||im.home==null||im.away==null) return `<tr class="${me?"me":""}">${gl}<td class="num" colspan="3">…</td></tr>`;
+    const hb=x.s>0, big=Math.abs(x.s)>=1;
+    return `<tr class="${me?"me":""}">${gl}<td class="num"><span class="${big&&!hb?"best":""}">${g.a} win: ${pct(im.away)}</span></td><td class="num"><span class="${big&&hb?"best":""}">${g.h} win: ${pct(im.home)}</span></td><td class="num hide-s">${big?fmtS(x.s)+" pts":"<1 pt"}</td></tr>`;
+  }).join("")||`<tr><td colspan="4">No games left this week.</td></tr>`;
 }
 
 function scenarioHtml(w, seaRow){
-  const title=`<h4>Week ${w} scenarios</h4>`;
+  const title=`<h4>The short version</h4>`;
   if(!res) return title+`<ul><li>Running the numbers…</li></ul>`;
   const sea=eng.ix[FOCUS], items=[];
   const cert=eng.certainty(picksByK(),1)[FOCUS];
@@ -588,7 +715,7 @@ function scenarioHtml(w, seaRow){
   if(sc&&sc.others.length){
     const list=sc.others.map(x=>{ const g=x.g, winT=x.s>0?g.h:g.a, loseT=x.s>0?g.a:g.h; return `<b>${winT}</b> over ${loseT} (+${Math.abs(x.s)>=9.5?Math.round(Math.abs(x.s)):Math.abs(x.s).toFixed(1)} pts)`; });
     items.push(`Root for: ${list.join(", ")}.`);
-  } else if(sc) items.push(`No other game this week moves Seattle's odds by a full point.`);
+  } else if(sc) items.push(`No other unpicked game this week moves Seattle's odds by a full point.`);
   if(extra&&extra.week===w&&extra.vals&&sc&&sc.best){
     const n=sc.others.length, hawks=sc.seaG&&!picks[sc.seaG.g.id];
     items.push(`Best case${hawks?": Hawks win":""}${n?`${hawks?" and":":"} ${n===1?"that game goes":"all "+n+" of those go"} Seattle's way`:""}: <b class="up">${pct(extra.vals[0])}</b>. Worst case: <b class="down">${pct(extra.vals[1])}</b>.`);
@@ -633,7 +760,10 @@ $("tShare").onclick=async()=>{
 };
 let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1600); }
 // show the odds dock once the header bar scrolls away
-if("IntersectionObserver" in window){ new IntersectionObserver(es=>es.forEach(e=>{ $("dock").classList.toggle("show",!e.isIntersecting&&e.boundingClientRect.top<0); })).observe($("bar")); }
+// show the dock while the game picker is on screen (and the result card isn't)
+if("IntersectionObserver" in window){ const vis={}; const upd=()=>$("dock").classList.toggle("show",!!vis.weeks&&!vis.result);
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>vis[e.target.id]=e.isIntersecting); upd(); },{rootMargin:"-30% 0px -20% 0px"});
+  io.observe($("weeks")); io.observe($("result")); }
 
 loadData().catch(()=>{ $("state").textContent="Couldn't load the season data. Refresh to try again."; });
 })();
