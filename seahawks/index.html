@@ -411,6 +411,31 @@ overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!import
 .episode-home iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .episode-home figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 15px;border-top:1px solid #2b3c55;font:11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .episode-home figcaption a{color:var(--sea);text-decoration:none}
+
+/* Center lane (Dec 5, 2026): one column on every screen, episode on top */
+.lane{max-width:820px;margin:0 auto}
+.wrap.wide>footer,.wrap.wide>.support,.wrap.wide>aside{max-width:820px;margin-left:auto;margin-right:auto}
+.lane>.episode-home{margin:22px 0 4px}
+.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+.calls{grid-template-columns:minmax(0,1fr)!important}
+.pod{grid-template-columns:minmax(0,1fr)!important}
+.po-card{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid #486382;border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none;color:inherit;transition:border-color .15s}
+.po-card:hover{border-color:var(--sea)}
+.po-cover{padding:22px;background:radial-gradient(500px 260px at 85% 10%,#1c3f50,#0e1829);display:grid;gap:9px}
+.po-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.po-row span,.po-row b{font:22px var(--disp);text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--mute);font-weight:400}
+.po-row .pick{color:#0a101a;background:var(--sea);border-color:var(--sea)}
+.po-row i{font:10px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);border:1px solid rgba(201,255,61,.45);border-radius:999px;padding:4px 9px;min-width:52px;text-align:center}
+.po-row i.q{color:var(--mute);border-color:var(--line)}
+.po-result{font:clamp(26px,5vw,34px)/1.05 var(--disp);text-transform:uppercase;color:var(--ink,#f0f4fb);margin-top:6px;text-align:center}
+.po-body{padding:clamp(18px,4vw,30px);display:flex;flex-direction:column;gap:8px}
+.po-body h3{margin:0;letter-spacing:0;color:var(--ink,#f0f4fb);font-family:var(--disp);font-weight:400;font-size:clamp(30px,6vw,42px);line-height:1.02;text-transform:uppercase}
+.po-body p{margin:0;color:#c3cde0}
+.po-body ul{margin:6px 0 4px;padding:0;list-style:none;display:grid;gap:8px}
+.po-body li{color:#c3cde0;padding-left:16px;position:relative;line-height:1.45}
+.po-body li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--sea)}
+.po-body li b{color:var(--ink,#f0f4fb)}
+.po-cta{align-self:flex-start;margin-top:8px;background:var(--sea);color:#0a101a;border-radius:8px;padding:11px 14px;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 </style>
 <script>
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -480,9 +505,12 @@ a.ep:hover{border-color:var(--sea)}
 
 <nav class="topnav" aria-label="Main">
 <a class="logo" href="/">Hawks <span>War Room</span></a>
-<div class="links"><a href="/" aria-current="page">Game Prep</a><a href="/#podcast">Podcast</a><a href="/articles">Articles</a><a href="/archive">Archive</a><a href="https://buymeacoffee.com/jessedeanrivero" target="_blank" rel="noopener noreferrer">Support</a></div>
+<div class="links"><a href="/" aria-current="page">Game Prep</a><a href="/#podcast">Podcast</a><a href="/playoffs">Playoffs Predictor</a><a href="/archive">Archive</a><a href="https://buymeacoffee.com/jessedeanrivero" target="_blank" rel="noopener noreferrer">Support</a></div>
 <a class="listen" href="https://www.youtube.com/@HawksWarRoom" target="_blank" rel="noopener noreferrer">Watch the show</a>
 </nav>
+
+<div class="lane">
+<figure class="episode-home"><div class="episode-frame"><iframe src="https://www.youtube-nocookie.com/embed/xE2Z0arQ3p8?rel=0" title="Hawks War Room Week 13: Cowboys at Seahawks episode" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><span>Week 13 episode · 17:09</span><a href="https://youtu.be/xE2Z0arQ3p8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption></figure>
 
 <div class="rec">
   <div><b>6-5</b><span>Record</span></div>
@@ -503,7 +531,6 @@ a.ep:hover{border-color:var(--sea)}
 <div class="primetime-details"><span>SEA 6–5 · DAL 5–7</span><span>5:15 PM PT · ESPN</span><span>5 THINGS TO WATCH</span><span>MY PICK: SEA 31–20</span></div>
 <div class="hero-actions"><a href="/g/seahawks-vs-cowboys-week-13-2026-preview">Read My Week 13 Game Prep →</a><a href="/g/seahawks-vs-49ers-week-12-2026-postgame-recap">Week 12 Postgame</a><button class="hero-share" type="button" id="week12-share">Send to the group chat</button></div>
 </article>
-<figure class="episode-home"><div class="episode-frame"><iframe src="https://www.youtube-nocookie.com/embed/xE2Z0arQ3p8?rel=0" title="Hawks War Room Week 13: Cowboys at Seahawks episode" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><span>Week 13 episode · 17:09</span><a href="https://youtu.be/xE2Z0arQ3p8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption></figure>
 </div>
 
 <!-- Weekly update: replace these with this week's 10 calls (copy each CALL line from the game page). After the game, change Pending to Hit or Miss. -->
@@ -533,16 +560,34 @@ a.ep:hover{border-color:var(--sea)}
 </div>
 </section>
 
-<section class="home-sec" id="articles" aria-labelledby="art-h">
-<div class="sec-head"><h2 id="art-h">Articles</h2><a href="/articles">All articles →</a></div>
-<div class="art-feature">
-<div class="cover" aria-hidden="true">Coming soon…</div>
-<div class="body"><span class="kick">List</span><h3>The best Seahawks content creators to follow</h3><p>The podcasts, film breakdowns and accounts I actually watch every week.</p><span class="soon">Coming soon…</span></div>
+<section class="home-sec" id="playoffs" aria-labelledby="po-h">
+<div class="sec-head"><h2 id="po-h">Playoffs Predictor</h2><a href="/playoffs">Open it →</a></div>
+<a class="po-card" href="/playoffs">
+<div class="po-cover" aria-hidden="true">
+<div class="po-row"><span>DAL</span><b class="pick">SEA</b><i>Hawks</i></div>
+<div class="po-row"><span class="pick">Away</span><b>Home</b><i>Root</i></div>
+<div class="po-row"><span>Away</span><b>Home</b><i class="q">Pick</i></div>
+<div class="po-result">Where do the Hawks land?</div>
 </div>
+<div class="po-body">
+<span class="kick">New · Every game to Week 18</span>
+<h3>Pick every game. See where the Hawks land.</h3>
+<p>You pick who wins every game from here to the end of the season, and it tells you where Seattle ends up.</p>
+<ul>
+<li><b>Tap the winner.</b> Every remaining NFL game, week by week. Tap again to undo.</li>
+<li><b>Root tags.</b> Each game shows which result helps the Seahawks, and by how much.</li>
+<li><b>Playoff odds.</b> Every game you leave open gets played out 20,000 times.</li>
+<li><b>The full picture.</b> Seeds, standings and the real NFL tiebreakers.</li>
+<li><b>Shortcuts.</b> Let the favorites win everything, or give the Hawks every game, then share your picks.</li>
+</ul>
+<span class="po-cta">Open the Playoffs Predictor →</span>
+</div>
+</a>
 </section>
 
 <p style="margin:14px 0 0"><a href="/archive" style="font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sea);text-decoration:none">Every week, every prep sheet and postgame →</a></p>
 
+</div>
 <footer>
   <aside class="support-card" aria-labelledby="support-title">
   <div class="support-kicker">Enjoyed this?</div>
