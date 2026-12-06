@@ -69,12 +69,18 @@ h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:up
 .lab{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:3px 7px;border-radius:3px;border:1px solid #6a3f8a;color:#d7a8ff;vertical-align:middle}
 
 /* controls */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 0}
-.tools button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 8px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;min-height:48px}
-.tools button:hover{border-color:var(--mute)}
-.tools button.on{border-color:var(--sea);color:var(--sea);background:rgba(201,255,61,.08)}
-.tools .share{background:var(--sea);color:#0a0f1c;border-color:var(--sea);font-weight:500}
-@media(max-width:560px){.tools{grid-template-columns:1fr 1fr}}
+/* what if */
+.whatif{margin:26px 0 0}
+.wlabel{font-family:var(--disp);font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1;text-transform:uppercase;color:var(--sea);margin:0 0 10px}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wbtns button{border:2px solid var(--sea);background:rgba(201,255,61,.07);border-radius:12px;padding:14px 14px;cursor:pointer;text-align:left;font-family:var(--disp);font-weight:400;font-size:clamp(19px,5vw,24px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);min-height:78px;transition:background .15s,transform .15s}
+.wbtns button:hover{background:rgba(201,255,61,.16);transform:translateY(-1px)}
+.wbtns button.on{background:var(--sea);color:#0a0f1c}
+.tools2{display:flex;gap:8px;margin:10px 0 0}
+.tools2 button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 8px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;color:var(--mute)}
+.tools2 button:hover{border-color:var(--mute);color:var(--ink)}
+.tools2 button:disabled{opacity:.4;cursor:default}
+.tools2 .share{color:var(--sea);border-color:rgba(201,255,61,.5)}
 
 /* record ladder */
 .ladder{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -92,12 +98,14 @@ h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:up
 .road .w{color:var(--good)}.road .l{color:var(--bad)}.road .pk{color:var(--sea)}
 
 /* weeks */
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px -18px 0;padding:2px 18px 4px;position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 78%,transparent)}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);line-height:1.2;text-align:center}
-.tabs button small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.04em;margin-top:2px}
-.tabs button[aria-selected="true"]{border-color:var(--sea);color:var(--sea);background:rgba(201,255,61,.08)}
-.tabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sea);margin-left:6px;vertical-align:middle}
+.tabs{display:grid;gap:6px;margin:0 -18px;padding:12px 18px 10px;position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 82%,rgba(10,15,28,0))}
+.tabs button{position:relative;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:7px 2px 6px;cursor:pointer;color:var(--ink);text-align:center;line-height:1;min-width:0;transition:border-color .15s,background .15s}
+.tabs button:hover{border-color:var(--mute)}
+.tabs button small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tabs button b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(24px,7vw,34px);line-height:1;margin-top:3px}
+.tabs button[aria-selected="true"]{border-color:var(--sea);background:var(--sea);color:#0a0f1c}
+.tabs button[aria-selected="true"] small{color:#0a0f1c}
+.tabs button .ck{position:absolute;top:-7px;right:-6px;width:17px;height:17px;border-radius:50%;background:var(--sea);color:#0a0f1c;font-size:10px;font-weight:700;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .scen{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--sea);border-radius:10px;background:var(--panel)}
 .scen h4{margin:0 0 8px;font-family:var(--disp);font-weight:400;font-size:24px;text-transform:uppercase;letter-spacing:.01em}
 .scen ul{margin:0;padding-left:18px}
@@ -116,10 +124,9 @@ h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:up
 .tm:hover{border-color:var(--mute)}
 .tm b{font-family:var(--disp);font-weight:400;font-size:22px;line-height:1;letter-spacing:.02em}
 .tm .nm{font-size:13px;color:var(--mute);line-height:1.2}
-.tm .wp{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.03em}
 .tm.win{border-color:var(--sea);background:rgba(201,255,61,.14)}
 .tm.win b{color:var(--sea)}
-.tm.win .wp{color:var(--sea)}
+.tm.win::after{content:"✓";position:absolute;top:6px;right:9px;font-size:14px;color:var(--sea)}
 .tm.lose{opacity:.38}
 .tm.root:not(.win):not(.lose)::after{content:"Root";position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 5px;border-radius:3px;background:rgba(201,255,61,.16);color:var(--sea)}
 .tm.final{cursor:default}
@@ -154,23 +161,27 @@ details.quiet[open] summary::after{content:"–"}
 .wkhead span i{font-style:normal;color:var(--sea)}
 .wkhead button{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 14px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .wkhead button:hover{border-color:var(--mute);color:var(--ink)}
+.wkhead button:disabled{opacity:.35;cursor:default}
 .ggrid{display:grid;grid-template-columns:1fr;gap:0 10px}
 @media(min-width:700px){.ggrid{grid-template-columns:1fr 1fr}}
 .wknav button.next{background:var(--sea);color:#0a0f1c;border-color:var(--sea);font-weight:500}
 /* your result */
-.yours{margin-top:6px;padding:20px;border:1px solid rgba(201,255,61,.5);border-radius:14px;background:radial-gradient(600px 220px at 100% 0,rgba(201,255,61,.13),transparent 65%),var(--panel)}
-.yours .kicker{margin-bottom:8px}
-.yours .big{font-family:var(--disp);font-weight:400;font-size:clamp(40px,11vw,64px);line-height:.95;text-transform:uppercase;color:var(--sea)}
-.yours .big span{color:var(--ink)}
-.yours p{margin:10px 0 0;color:#d6dced;font-size:17px}
-.yours p b{color:#fff}
-.prog{height:6px;background:#0b1322;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.yours{margin-top:22px;padding:16px 18px;border:1px solid rgba(201,255,61,.5);border-radius:14px;background:radial-gradient(600px 220px at 100% 0,rgba(201,255,61,.13),transparent 65%),var(--panel)}
+.yhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.yhead a{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.yhead a:hover{color:var(--sea)}
+.yrow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:8px}
+.yours .big{font-family:var(--disp);font-weight:400;font-size:clamp(46px,13vw,68px);line-height:.9;color:var(--sea);min-width:2.3em}
+.ytxt{margin:0;color:#d6dced;font-size:16px;line-height:1.35;min-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;align-content:center}
+.ytxt b{color:#fff}
+.ytxt .in{color:var(--good)}.ytxt .out{color:var(--bad)}
+.prog{height:5px;background:#0b1322;border-radius:99px;overflow:hidden;margin:12px 0 0}
 .prog i{display:block;height:100%;background:var(--sea);border-radius:99px;transition:width .3s ease}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.chips span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:var(--bg2)}
-.chips span.w{border-color:rgba(121,232,122,.5);color:var(--good)}
-.chips span.l{border-color:rgba(255,123,114,.45);color:var(--bad)}
-.yours .go{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 0}
+.chips span{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.02em;padding:5px 2px;border-radius:7px;border:1px solid var(--line);color:var(--mute);background:var(--bg2);line-height:1.25;white-space:nowrap;overflow:hidden}
+.chips span b{display:block;font-family:var(--disp);font-weight:400;font-size:17px;color:var(--dim)}
+.chips span.w{border-color:rgba(121,232,122,.5)}.chips span.w b{color:var(--good)}
+.chips span.l{border-color:rgba(255,123,114,.45)}.chips span.l b{color:var(--bad)}
 .nerd{margin-top:64px;padding-top:30px;border-top:1px dashed var(--line)}
 .nerd h2{font-size:clamp(40px,11vw,62px);margin-top:8px}
 #scenarios .scen{margin:12px 0 14px}
@@ -250,26 +261,27 @@ footer p{margin:8px 0}
 </header>
 
 <ol class="howto">
-  <li><b>Pick a week.</b> You start on this week. The tabs jump ahead.</li>
+  <li><b>Pick a week.</b> You start on this week. The big week buttons jump ahead.</li>
   <li><b>Tap the team you think wins.</b> Tap it again to undo. <span class="roottag">Root</span> marks the result that helps Seattle.</li>
-  <li><b>See where the Hawks land.</b> Your result shows up right under the games. At the bottom, we'll get nerdy.</li>
+  <li><b>Watch where the Hawks land.</b> Your result sits right above the games and updates with every tap. At the bottom, we'll get nerdy.</li>
 </ol>
 
-<div class="tools" role="group" aria-label="Quick picks">
-  <button id="tFav" type="button">Favorites win</button>
-  <button id="tOut" type="button">Hawks win out</button>
-  <button id="tClear" type="button">Clear picks</button>
-  <button id="tShare" class="share" type="button">Share my picks</button>
+<div class="whatif">
+  <div class="wlabel">What if…</div>
+  <div class="wbtns" role="group" aria-label="What if">
+    <button id="tFav" type="button">…the favorites win every game?</button>
+    <button id="tOut" type="button">…the Hawks win out?</button>
+  </div>
+  <div class="tools2"><button id="tClear" type="button">Clear picks</button><button id="tShare" class="share" type="button">Share my picks</button></div>
 </div>
-<p class="toolnote">In a hurry? Let the favorites win everything or give Seattle every game, then flip the ones you disagree with.</p>
+
+<section id="result" aria-live="polite">
+  <div class="yours" id="yours"></div>
+</section>
 
 <section id="weeks" class="pickzone">
   <div class="tabs" id="tabs" role="tablist" aria-label="NFL weeks"></div>
   <div id="weekview"></div>
-</section>
-
-<section id="result" aria-live="polite">
-  <div class="yours" id="yours"></div>
 </section>
 
 <div class="nerd" id="nerd">
@@ -349,7 +361,7 @@ footer p{margin:8px 0}
 
 <div class="dock" id="dock" aria-hidden="true"><div>
   <div><div class="t">Your Hawks</div><span><b id="dOdds">…</b> &nbsp;<span id="dSeed"></span></span></div>
-  <a href="#result">Your result ↓</a>
+  <a href="#result">Your result ↑</a>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -511,8 +523,7 @@ function renderBar(){
   const ct=eng.certainty(picksByK(),1)[FOCUS];
   $("bDiv").textContent=res?pct(res.div[sea],ct.div==="out"):"…";
   $("bOdds").textContent=res?pct(res.made[sea],ct.playoff==="out"):"…";
-  $("dOdds").textContent=recStr(S,sea);
-  $("dSeed").textContent=res?`${pct(res.made[sea],ct.playoff==="out")} to make the playoffs`:"";
+
   $("tClear").disabled=!n;
   if(n) $("standSub").textContent=n===open?"Final standings with your picks":`With your ${n} of ${open} picks (unpicked games not counted yet)`; else $("standSub").textContent="Standings right now, odds from 20,000 simulated seasons";
 }
@@ -557,11 +568,12 @@ function renderRoad(){
 }
 
 function renderTabs(){
-  const weeks=[...new Set(data.games.filter(g=>g.hs==null).map(g=>g.w))].sort((a,b)=>a-b);
+  const weeks=openWeeks();
   if(!weeks.includes(curWeek)&&weeks.length) curWeek=weeks[0];
+  $("tabs").style.gridTemplateColumns=`repeat(${Math.max(weeks.length,1)},1fr)`;
   $("tabs").innerHTML=weeks.map(w=>{
     const gs=openGames(w).filter(x=>x.g.hs==null), done=gs.every(x=>picks[x.g.id]);
-    return `<button role="tab" type="button" aria-selected="${w===curWeek}" data-w="${w}">Week ${w}${done?'<span class="dot" title="All picked"></span>':""}<small>${weekRange(w)}</small></button>`;
+    return `<button role="tab" type="button" aria-selected="${w===curWeek}" data-w="${w}" aria-label="Week ${w}${done?", all picked":""}"><small>Week</small><b>${w}</b>${done?'<span class="ck" aria-hidden="true">✓</span>':""}</button>`;
   }).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ selectWeek(+b.dataset.w,false); });
 }
@@ -589,10 +601,9 @@ function gameCard(x, opts){
     if(final){ cls.push("final"); const won=side==="h"?g.hs>g.as:g.as>g.hs; cls.push(won?"won":"lost"); extraHtml=`<span class="sc">${side==="h"?g.hs:g.as}</span>`; }
     else{ if(pk===side) cls.push("win"); else if(pk) cls.push("lose"); if(rootSide===side||(isSea&&t===FOCUS)) cls.push("root"); }
     return `<button type="button" class="${cls.join(" ")}" style="--c:${data.teams[t].color}" ${final?"disabled":""} data-id="${g.id}" data-s="${side}" aria-pressed="${pk===side}">
-      <b>${t}</b><span class="nm">${esc(teamName(t))} · ${recStr(S,i)}</span>${pk===side?`<span class="wp">Your pick</span>`:""}${extraHtml}</button>`;
+      <b>${t}</b><span class="nm">${esc(teamName(t))} · ${recStr(S,i)}</span>${extraHtml}</button>`;
   };
-  const meta=final?`Final · ${fmtDay(g.d)}`:`${fmtKick(g.d)}${g.tv?" · "+esc(g.tv):""}${g.n?" · Neutral site":""}`;
-  return `<div class="game ${isSea?"sea":""}"><div class="gmeta"><span>${meta}</span></div>
+  return `<div class="game ${isSea?"sea":""}">
     <div class="gpick">${btn("a")}<button type="button" class="mid ${pk?"on":""}" ${final||!pk?"disabled":""} data-id="${g.id}" data-s="" aria-label="Clear pick">${pk?"↺":"@"}</button>${btn("h")}</div></div>`;
 }
 
@@ -609,63 +620,60 @@ function renderWeek(){
   const S=eng.evaluate(eng.marginsWithPicks(before));
   const seaRow=rows.find(x=>x.g.h===FOCUS||x.g.a===FOCUS);
   const rest=rows.filter(x=>x!==seaRow);
-  // games that move Seattle's odds most come first
-  const open=rest.filter(x=>x.g.hs==null).sort((a,b)=>Math.abs(swing(b.k)||0)-Math.abs(swing(a.k)||0));
+  // fixed schedule order so nothing moves when you pick
+  const open=rest.filter(x=>x.g.hs==null);
   const finals=rest.filter(x=>x.g.hs!=null);
   const playing=new Set(); rows.forEach(x=>{playing.add(x.g.h);playing.add(x.g.a);});
   const byes=Object.keys(data.teams).filter(t=>!playing.has(t)).sort();
   const toPick=rows.filter(x=>x.g.hs==null), picked=toPick.filter(x=>picks[x.g.id]).length, left=toPick.length-picked;
 
-  let h=`<div class="wkhead"><div><b>Week ${w}</b><span>${weekRange(w)} · ${left?`<i>${picked} of ${toPick.length}</i> picked`:`<i>All ${toPick.length} picked</i>`}</span></div>${left?`<button type="button" id="wkFav">Favorites for the rest</button>`:""}</div>`;
+  let h=`<div class="wkhead"><div><b>Week ${w}</b><span>${left?`<i>${picked} of ${toPick.length}</i> picked`:`<i>All ${toPick.length} picked</i>`}</span></div><button type="button" id="wkFav" ${left?"":"disabled"}>Favorites for the rest</button></div>`;
   if(seaRow) h+=gameCard(seaRow,{S}); else h+=`<p class="sub">Seattle is on bye this week. Pick the rest and see who helps.</p>`;
   h+=`<div class="ggrid">${open.map(x=>gameCard(x,{S})).join("")}</div>`;
   if(finals.length){ h+=`<details class="quiet"><summary>Already played (${finals.length})</summary>${finals.map(x=>gameCard(x,{S})).join("")}</details>`; }
   if(byes.length) h+=`<p class="byes">On bye: ${byes.join(", ")}</p>`;
   const weeks=openWeeks(), i=weeks.indexOf(w), last=i>=weeks.length-1;
-  h+=`<div class="wknav"><button type="button" id="wPrev" ${i<=0?"disabled":""}>← Week ${weeks[i-1]||""}</button>${last?`<button type="button" id="wDone" class="${left?"":"next"}">See your result ↓</button>`:`<button type="button" id="wNext" class="${left?"":"next"}">Week ${weeks[i+1]} →</button>`}</div>`;
+  h+=`<div class="wknav"><button type="button" id="wPrev" ${i<=0?"disabled":""}>← Week ${weeks[i-1]||""}</button>${last?`<button type="button" id="wDone" class="${left?"":"next"}">See your result ↑</button>`:`<button type="button" id="wNext" class="${left?"":"next"}">Week ${weeks[i+1]} →</button>`}</div>`;
   $("weekview").innerHTML=h;
   $("weekview").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>setPick(b.dataset.id,b.dataset.s||null));
   if($("wPrev")) $("wPrev").onclick=()=>selectWeek(weeks[i-1],true);
   if($("wNext")) $("wNext").onclick=()=>selectWeek(weeks[i+1],true);
   if($("wDone")) $("wDone").onclick=()=>$("result").scrollIntoView({behavior:"smooth"});
-  if($("wkFav")) $("wkFav").onclick=()=>{ toPick.forEach(x=>{ if(!picks[x.g.id]) picks[x.g.id]=eng.expMargin(x.k)>=0?"h":"a"; }); changed(); toast(`Week ${w}: favorites for the rest`); };
+  if($("wkFav")&&left) $("wkFav").onclick=()=>{ toPick.forEach(x=>{ if(!picks[x.g.id]) picks[x.g.id]=eng.expMargin(x.k)>=0?"h":"a"; }); changed(); toast(`Week ${w}: favorites for the rest`); };
 }
 
-// plain-language result right under the picker
+// plain-language result above the picker. Fixed layout so the games below never shift.
 function renderResult(){
   const S=current(), sea=eng.ix[FOCUS], rec=recStr(S,sea);
   const open=data.games.filter(g=>g.hs==null), n=open.filter(g=>picks[g.id]).length, all=n===open.length&&n>0;
   const mine=data.games.filter(g=>g.hs==null&&(g.h===FOCUS||g.a===FOCUS));
   const chips=mine.map(g=>{ const home=g.h===FOCUS, opp=home?g.a:g.h, pk=picks[g.id]; const r=pk?((pk==="h")===home?"w":"l"):"";
-    return `<span class="${r}">Wk ${g.w} ${home?"vs":"@"} ${opp} · ${r?r.toUpperCase():"?"}</span>`; }).join("");
-  const ct=eng.certainty(picksByK(),1)[FOCUS];
-  let big, lines=[];
+    return `<span class="${r}">${home?"vs":"@"}${opp}<b>${r?r.toUpperCase():"?"}</b></span>`; }).join("");
+  const ct=eng.certainty(picksByK(),1)[FOCUS], odds=res?pct(res.made[sea],ct.playoff==="out"):"…";
+  const seaDone=mine.length&&mine.every(g=>picks[g.id]);
+  let txt, dock;
   if(all){
     const sd=eng.seedConference(S,1,7), seed=sd.seeds.indexOf(sea)+1;
-    if(seed===1){ big=`${rec} <span>· No. 1 seed</span>`; lines.push(`The Seahawks take the NFC's top seed and a <b>first-round bye</b>. Everyone else comes through Lumen Field.`); }
+    if(seed===1){ txt=`<b class="in">No. 1 seed</b> and a first-round bye. The NFC comes through Lumen Field.`; dock="No. 1 seed"; }
     else if(seed>0){
       const oppSeed=9-seed, opp=eng.ids[sd.seeds[oppSeed-1]], home=seed<oppSeed;
-      big=`${rec} <span>· In as No. ${seed}</span>`;
-      lines.push(`Wild Card weekend: <b>${home?"vs.":"at"} the ${esc(teamName(opp))}</b> (No. ${oppSeed})${home?" at Lumen Field":""}.`);
-      if(seed<=4) lines.push(`That's an <b>NFC West title</b>.`);
+      txt=`<b class="in">In as the No. ${seed} seed</b>${seed<=4?", NFC West champs":""}. Wild Card: <b>${home?"vs.":"at"} the ${esc(teamName(opp))}</b>.`;
+      dock=`In as No. ${seed}`;
     } else {
-      const full=eng.seedConference(S,1,16), pos=full.seeds.indexOf(sea)+1, w7=eng.ids[full.seeds[6]];
-      big=`${rec} <span>· Out</span>`;
-      lines.push(`Seattle finishes <b>${ord(pos)} in the NFC</b>. The ${esc(teamName(w7))} take the last spot.${full.why[full.seeds[6]]&&S.W[full.seeds[6]]===S.W[sea]?` They win the tiebreaker on ${esc(full.why[full.seeds[6]].toLowerCase())}.`:""}`);
+      const full=eng.seedConference(S,1,16), pos=full.seeds.indexOf(sea)+1;
+      txt=`<b class="out">Out.</b> Seattle finishes ${ord(pos)} in the NFC and the ${esc(teamName(eng.ids[full.seeds[6]]))} take the last spot.`;
+      dock="Out";
     }
-  } else {
-    const seaDone=mine.length&&mine.every(g=>picks[g.id]);
-    big=`${rec}${n&&!seaDone?" <span>so far</span>":""}`;
-    lines.push(!n?`Seattle is ${rec} right now. Start picking and this fills in.`
-      :seaDone?`That's Seattle's final record with your picks. Pick the other <b>${open.length-n}</b> games to lock in the seed and the Wild Card opponent.`
-      :`You've picked <b>${n} of ${open.length}</b> games. Pick them all to lock in Seattle's seed and Wild Card opponent.`);
-    if(res&&n) lines.push(`With your picks so far, the Hawks make the playoffs <b>${pct(res.made[sea],ct.playoff==="out")}</b> of the time.`);
-  }
-  if(ct.playoff==="clinched"&&!all) lines.push(`<b>Clinched:</b> your picks already guarantee a playoff spot.`);
-  if(ct.playoff==="out"&&!all) lines.push(`<b>Eliminated:</b> no way in with these picks.`);
-  $("yours").innerHTML=`<div class="kicker">Your Seahawks</div><div class="big">${big}</div>${lines.map(l=>`<p>${l}</p>`).join("")}
-    ${all?"":`<div class="prog"><i style="width:${open.length?100*n/open.length:0}%"></i></div>`}<div class="chips">${chips}</div>
-    <a class="go" href="#nerd">Get nerdy ↓</a>`;
+  } else if(ct.playoff==="clinched"){ txt=`<b class="in">Clinched a playoff spot</b> with your picks. Pick the rest to see the seed.`; dock="Clinched"; }
+  else if(ct.playoff==="out"){ txt=`<b class="out">Eliminated</b> with your picks.`; dock="Eliminated"; }
+  else if(!n){ txt=`Seattle's record right now. Tap winners below and watch this change.`; dock=`${odds} to make it`; }
+  else if(seaDone){ txt=`Seattle's final record with your picks. Playoff odds: <b>${odds}</b>. Pick the other ${open.length-n} games to lock in the seed.`; dock=`${odds} to make it`; }
+  else { txt=`Seattle's record so far with your picks. Playoff odds: <b>${odds}</b>.`; dock=`${odds} to make it`; }
+  $("yours").innerHTML=`<div class="yhead"><span class="kicker">Your Seahawks</span><a href="#nerd">Get nerdy ↓</a></div>
+    <div class="yrow"><div class="big">${rec}</div><p class="ytxt">${txt}</p></div>
+    <div class="prog" title="${n} of ${open.length} games picked"><i style="width:${open.length?100*n/open.length:0}%"></i></div>
+    <div class="chips">${chips}</div>`;
+  $("dOdds").textContent=rec; $("dSeed").textContent=dock;
 }
 
 function weekScenario(){
@@ -688,7 +696,7 @@ function renderScenarios(){
   const list=rows.map(x=>({...x,s:swing(x.k)})).sort((a,b)=>{ const sa=(a.g.h===FOCUS||a.g.a===FOCUS)?1e9:Math.abs(a.s||0), sb=(b.g.h===FOCUS||b.g.a===FOCUS)?1e9:Math.abs(b.s||0); return sb-sa; });
   $("scBody").innerHTML=list.map(x=>{
     const g=x.g, im=res&&res.impact[x.k], pk=picks[g.id], me=g.h===FOCUS||g.a===FOCUS;
-    const gl=`<td class="g"><b>${g.a} @ ${g.h}</b><span>${fmtKick(g.d)}</span></td>`;
+    const gl=`<td class="g"><b>${g.a} @ ${g.h}</b></td>`;
     if(pk) return `<tr class="${me?"me":""}">${gl}<td class="num" colspan="2">Your pick: ${pk==="h"?g.h:g.a}</td><td class="num hide-s">—</td></tr>`;
     if(!im||im.home==null||im.away==null) return `<tr class="${me?"me":""}">${gl}<td class="num" colspan="3">…</td></tr>`;
     const hb=x.s>0, big=Math.abs(x.s)>=1;
