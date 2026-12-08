@@ -16,6 +16,11 @@
       "source": "/g/2026-w13",
       "destination": "/g/seahawks-vs-cowboys-week-13-2026-preview",
       "permanent": true
+    },
+    {
+      "source": "/g/2026-w13-recap",
+      "destination": "/g/seahawks-vs-cowboys-week-13-2026-postgame-recap",
+      "permanent": true
     }
   ]
 }
