@@ -216,6 +216,37 @@ tr.me .tn b,tr.me td.sd{color:var(--sea)}
 .track{height:4px;background:#0b1322;border-radius:99px;overflow:hidden;margin-top:5px;width:64px;margin-left:auto}
 .track i{display:block;height:100%;background:currentColor;border-radius:99px;transition:width .35s ease}
 @media(max-width:520px){.hide-s{display:none}.tn span{display:none}td,th{padding:9px 6px}}
+/* tiebreakers card */
+.tbx{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbx>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px 14px 18px}
+.tbx>summary::-webkit-details-marker{display:none}
+.tbx>summary .tt{flex:1;min-width:0}
+.tbx>summary .tt b{display:block;font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.01em;text-transform:uppercase;line-height:1.05}
+.tbx>summary .tt small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:3px}
+.tbx>summary .pill{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(201,255,61,.45);color:var(--sea);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.tbx>summary::after{content:"+";font-family:var(--mono);color:var(--sea);font-size:22px;flex:0 0 auto;width:14px;text-align:center}
+.tbx[open]>summary::after{content:"–"}
+.tbx>summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:14px}
+.tbin{padding:0 16px 18px 18px}
+.tbin .tbl{margin-top:4px}
+.tbin td{vertical-align:top}
+.tbin td.h2h{font-family:var(--mono);font-size:12.5px;color:#d6dced;white-space:nowrap}
+.tbv{font-weight:700;font-size:15px;line-height:1.2;display:block}
+.tbv.w{color:var(--good)}.tbv.l{color:var(--bad)}.tbv.c{color:var(--opp)}
+.tbd{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:3px;line-height:1.45}
+.tbd i{font-style:normal;display:block;color:#c3cde0}
+.tbd i span{white-space:nowrap}
+@media(max-width:520px){.tbin td.h2h{white-space:normal;font-size:12px}}
+.tbin .tn span{display:block}
+.tbp{display:block;font-family:var(--mono);font-size:10px;color:var(--opp);margin-top:3px;letter-spacing:.02em}
+.tbin .tn .dv{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);display:block;margin-top:2px}
+.tbin details.quiet{margin-top:10px}
+.tbrules{display:grid;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:620px){.tbrules{grid-template-columns:1fr 1fr}}
+.tbrules h4{margin:0;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.tbrules ol{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.tbrules p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+@media(max-width:520px){.tbin{padding:0 12px 16px}.tbx>summary{padding:13px 12px 13px 14px}.tbx>summary .tt b{font-size:20px}}
 .tblnote{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 2px 0;line-height:1.6}
 
 /* faq */
@@ -279,6 +310,19 @@ footer p{margin:8px 0}
   <div class="yours" id="yours"></div>
 </section>
 
+<details class="tbx" id="tiebreakers">
+  <summary><span class="tt"><b>Tiebreakers</b><small id="tbSub">Who wins if Seattle finishes tied with a rival</small></span><span class="pill" id="tbPill">…</span></summary>
+  <div class="tbin">
+    <p class="tblnote" id="tbNote" style="margin:0 2px 10px">Based on games already played plus your picks.</p>
+    <div id="tbList"></div>
+    <div class="tbrules">
+      <div><h4>Tied with a division rival</h4><ol><li>Head-to-head</li><li>Division record</li><li>Common games</li><li>Conference record</li><li>Strength of victory</li><li>Strength of schedule</li></ol></div>
+      <div><h4>Tied for a wild card</h4><ol><li>Head-to-head (if they played)</li><li>Conference record</li><li>Common games (at least 4)</li><li>Strength of victory</li><li>Strength of schedule</li></ol></div>
+      <p>Three or more teams tied? Division ties get settled first, so only the top team from each division stays in, and head-to-head only counts if one team swept the others. The playoff picture at the bottom of the page runs those full rules on your picks.</p>
+    </div>
+  </div>
+</details>
+
 <section id="weeks" class="pickzone">
   <div class="tabs" id="tabs" role="tablist" aria-label="NFL weeks"></div>
   <div id="weekview"></div>
@@ -287,12 +331,12 @@ footer p{margin:8px 0}
 <div class="nerd" id="nerd">
   <div class="kicker">Okay. Let's get nerdy.</div>
   <h2>The numbers</h2>
-  <p class="sub">The odds, this week's scenarios, what each record gets Seattle, and the full playoff picture with every tiebreaker.</p>
+  <p class="sub">The odds, this week's scenarios, what each record gets Seattle, and the full playoff picture with every tiebreaker. Seattle's one-on-one tiebreakers are in the <a href="#tiebreakers" id="tbLink" style="color:var(--sea)">Tiebreakers</a> card up top.</p>
 </div>
 
 <div class="rec" id="bar" aria-live="polite">
-  <div><b id="bRec">6-5</b><span>Record</span></div>
-  <div><b id="bSeed">9th</b><span id="bSeedL">NFC seed</span></div>
+  <div><b id="bRec">7-5</b><span>Record</span></div>
+  <div><b id="bSeed">8th</b><span id="bSeedL">NFC seed</span></div>
   <div><b id="bOdds">…</b><span>Playoff odds</span></div>
   <div><b id="bDiv">…</b><span>Win NFC West</span></div>
 </div>
@@ -300,12 +344,12 @@ footer p{margin:8px 0}
 
 <div class="short" id="short">
   <div class="k">The short answer</div>
-  <p id="shortText">As of December 5, 2026, the Seahawks are 6-5 and ninth in the NFC, half a game behind the Rams for the last playoff spot. Running the odds…</p>
+  <p id="shortText">As of December 8, 2026, the Seahawks are 7-5 and eighth in the NFC, level with the Packers for the last playoff spot but losing the tiebreaker. Running the odds…</p>
   <noscript><p>Turn on JavaScript to run the odds and pick the games yourself.</p></noscript>
 </div>
 
 <section id="scenarios">
-  <h2>Week <span id="scW">13</span> scenarios<small>Who to root for, and how much it matters</small></h2>
+  <h2>Week <span id="scW">14</span> scenarios<small>Who to root for, and how much it matters</small></h2>
   <div class="scen" id="scen"></div>
   <div class="tbl"><table>
     <thead><tr><th>Game</th><th class="num">Hawks odds if…</th><th class="num">…or if</th><th class="num hide-s">Swing</th></tr></thead>
@@ -507,7 +551,7 @@ function openGames(w){ return data.games.map((g,k)=>({g,k})).filter(x=>x.g.w===w
 function swing(k){ const im=res&&res.impact[k]; if(!im||im.home==null||im.away==null) return null; return im.home-im.away; }
 
 /* ---------- rendering ---------- */
-function renderAll(){ renderBar(); renderShort(); renderLadder(); renderTabs(); renderWeek(); renderResult(); renderScenarios(); renderStandings(); }
+function renderAll(){ renderBar(); renderShort(); renderLadder(); renderTabs(); renderWeek(); renderResult(); renderTiebreaks(); renderScenarios(); renderStandings(); }
 
 function renderBar(){
   const S=current(), sea=eng.ix[FOCUS];
@@ -576,6 +620,57 @@ function renderTabs(){
     return `<button role="tab" type="button" aria-selected="${w===curWeek}" data-w="${w}" aria-label="Week ${w}${done?", all picked":""}"><small>Week</small><b>${w}</b>${done?'<span class="ck" aria-hidden="true">✓</span>':""}</button>`;
   }).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ selectWeek(+b.dataset.w,false); });
+}
+
+// Seattle vs each NFC team that can still finish with the same record: who wins a two-team tie
+function renderTiebreaks(){
+  const pk=picksByK(), S=eng.evaluate(eng.marginsWithPicks(pk)), sea=eng.ix[FOCUS], nT=eng.ids.length;
+  const left=new Float64Array(nT), pend={};
+  data.games.forEach((g,k)=>{ if(g.hs!=null||pk[k]) return; const h=eng.ix[g.h], a=eng.ix[g.a]; left[h]++; left[a]++;
+    const o=h===sea?a:a===sea?h:-1; if(o>=0) (pend[o]=pend[o]||[]).push(g.w); });
+  const wins=i=>S.W[i]-S.T[i]/2, loS=wins(sea), hiS=loS+left[sea];
+  const order=eng.seedConference(S,1,16).seeds.filter(i=>i!==sea);
+  const rivals=order.filter(i=>{ const lo=wins(i), hi=lo+left[i];
+    return hi>=loS&&lo<=hiS&&(S.T[i]+S.T[sea])%2===0; }); // a half-game from a tie can only even out with another tie
+  const tiesOff=order.filter(i=>!rivals.includes(i)&&(S.T[i]+S.T[sea])%2===1&&wins(i)+left[i]+0.5>=loS&&wins(i)-0.5<=hiS);
+  const open=data.games.some((g,k)=>g.hs==null&&!pk[k]);
+  const fr=(w,g)=>`${Math.floor(w)}-${g-Math.ceil(w)}${w%1?"-1":""}`;
+  const f3=v=>v.toFixed(3).replace(/^0/,"");
+  const sgn=v=>(v>0?"+":"")+Math.round(v);
+  let wonN=0;
+  const row=i=>{
+    const t=eng.ids[i], r=eng.compare2(S,sea,i), h=r.steps[0], last=r.steps[r.steps.length-1];
+    if(r.winner===sea) wonN++;
+    let h2h="—";
+    if(h.ga){ const w=h.wa, g=h.ga; h2h=(w===g?(g>1?"Swept":"Won"):w===0?(g>1?"Swept by":"Lost"):"Split")+" "+fr(w,g); }
+    else h2h=pend[i]?"Not yet":"Didn't play";
+    const p=pend[i]?`<span class="tbp">Still to play: Wk ${pend[i].join(", ")}</span>`:"";
+    let why, val;
+    if(!r.winner){ why="Coin flip"; val="Level on every step"; }
+    else if(last.name==="Head-to-head"){ why="Head-to-head"; val=`<span>SEA ${fr(h.wa,h.ga)}</span>`; }
+    else if(last.wa!=null&&last.ga!=null&&last.gb!=null){ why=last.name; val=`<span>SEA ${fr(last.wa,last.ga)}</span> · <span>${t} ${fr(last.wb,last.gb)}</span>`; }
+    else if(last.name==="Point differential"){ why=last.name; val=`<span>SEA ${sgn(last.a)}</span> · <span>${t} ${sgn(last.b)}</span>`; }
+    else { why=last.name; val=`<span>SEA ${f3(last.a)}</span> · <span>${t} ${f3(last.b)}</span>`; }
+    const v=r.winner===sea?`<span class="tbv w">Seattle</span>`:r.winner==null?`<span class="tbv c">Coin flip</span>`:`<span class="tbv l">${esc(teamName(t))}</span>`;
+    return `<tr><td><div class="tn" style="--c:${data.teams[t].color}"><i></i><div><b>${t}</b><span>${recStr(S,i)}</span>${r.div?`<em class="dv">Division</em>`:""}</div></div></td>
+      <td class="h2h">${h2h}${p}</td><td>${v}<span class="tbd">${esc(why)}<i>${val}</i></span></td></tr>`;
+  };
+  const near=rivals.filter(i=>Math.abs(wins(i)-loS)<=2||!open), far=rivals.filter(i=>!near.includes(i));
+  const table=list=>`<div class="tbl"><table><thead><tr><th>Team</th><th>Head-to-head</th><th>Wins the tie</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>`;
+  let h="";
+  if(!rivals.length) h=`<p class="sub">${open?"No NFC team can finish with the same record as Seattle.":"With your picks, nobody in the NFC finishes with the same record as Seattle, so no tiebreaker needed."}</p>`;
+  else{
+    h+=near.length?table(near):"";
+    if(far.length) h+=`<details class="quiet"><summary>Long shots to finish level (${far.length})</summary>${table(far)}</details>`;
+  }
+  if(tiesOff.length) h+=`<p class="tblnote">${tiesOff.map(i=>eng.ids[i]).join(", ")} ${tiesOff.length>1?"have":"has"} a tie on the record, so ${tiesOff.length>1?"they":"it"} can't finish exactly level with Seattle unless Seattle ties a game too.</p>`;
+  $("tbList").innerHTML=h;
+  $("tbPill").textContent=rivals.length?`Wins ${wonN} of ${rivals.length}`:"None";
+  $("tbSub").textContent=!open?(rivals.length?`With your picks, Seattle finishes tied with ${rivals.map(i=>eng.ids[i]).join(", ")}`:"With your picks, Seattle finishes with no one level")
+    :"Who wins if Seattle finishes tied with a rival";
+  $("tbNote").textContent=open
+    ? "Based on games already played plus your picks. Games still to come can flip these, especially the ones marked still to play."
+    : "Every game is picked, so these are final for your scenario.";
 }
 
 function weekScenario(){
@@ -760,6 +855,7 @@ $("cAFC").onclick=()=>{conf=0;$("cAFC").setAttribute("aria-pressed","true");$("c
 $("tFav").onclick=()=>{ data.games.forEach((g,k)=>{ if(g.hs==null) picks[g.id]=eng.expMargin(k)>=0?"h":"a"; }); changed(); $("tFav").classList.add("on"); toast("Favorites win every game"); };
 $("tOut").onclick=()=>{ data.games.forEach(g=>{ if(g.hs==null&&(g.h===FOCUS||g.a===FOCUS)) picks[g.id]=g.h===FOCUS?"h":"a"; }); changed(); $("tOut").classList.add("on"); toast("Hawks win out"); };
 $("tClear").onclick=()=>{ picks={}; changed(); toast("Picks cleared"); };
+$("tbLink").onclick=()=>{ $("tiebreakers").open=true; };
 $("tShare").onclick=async()=>{
   savePicks(); const url=location.href, sea=eng.ix[FOCUS];
   const text=res?`My Seahawks playoff scenario: ${pct(res.made[sea])} to make it. Run yours:`:"Seahawks Playoff Machine";

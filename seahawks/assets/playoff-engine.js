@@ -134,7 +134,8 @@
     }
     function stepDiv(S, group) { return group.map((t) => (S.DG[t] ? S.DW[t] / S.DG[t] : 0)); }
     function stepConf(S, group) { return group.map((t) => (S.CG[t] ? S.CW[t] / S.CG[t] : 0)); }
-    function stepCommon(S, group, minGames) {
+    // each club's record (wins, games) against opponents every club in `group` has played
+    function commonRecords(S, group) {
       const opps = group.map((t) => {
         const s = new Set();
         teamGames[t].forEach((k) => { if (S.M[k] === S.M[k]) s.add(gh[k] === t ? ga[k] : gh[k]); });
@@ -143,8 +144,7 @@
       const common = [...opps[0]].filter((o) => !group.includes(o) && opps.every((s) => s.has(o)));
       if (!common.length) return null;
       const cs = new Set(common);
-      const out = [];
-      for (const t of group) {
+      return group.map((t) => {
         let w = 0, g = 0;
         teamGames[t].forEach((k) => {
           if (S.M[k] !== S.M[k]) return;
@@ -152,10 +152,13 @@
           if (!cs.has(o)) return;
           w += gh[k] === t ? hv(S.M, k) : 1 - hv(S.M, k); g++;
         });
-        if (g < minGames) return null;
-        out.push(w / g);
-      }
-      return out;
+        return { w, g };
+      });
+    }
+    function stepCommon(S, group, minGames) {
+      const r = commonRecords(S, group);
+      if (!r || r.some((x) => x.g < minGames)) return null;
+      return r.map((x) => x.w / x.g);
     }
     function stepSOV(S, group) { strength(S); return group.map((t) => S.sov[t]); }
     function stepSOS(S, group) { strength(S); return group.map((t) => S.sos[t]); }
@@ -178,6 +181,24 @@
         if (top.length < group.length) return pickBest(S, top, steps, why || name);
       }
       return { team: group[0], why: "Coin flip" };
+    }
+
+    // two-club tie, step by step: division steps for division rivals, wild-card steps otherwise.
+    // returns {winner, why, div, steps:[{name, a, b, wa, ga, wb, gb}]}; winner null = coin flip
+    function compare2(S, a, b) {
+      const sameD = div[a] === div[b], steps = sameD ? DIV_STEPS : WC_STEPS, out = [];
+      for (const [name, fn] of steps) {
+        if (name === "Coin flip") break;
+        const v = fn(S, [a, b]);
+        const row = { name, a: v ? v[0] : null, b: v ? v[1] : null };
+        if (name === "Head-to-head") { const r = h2hRecords(S, [a, b]); row.wa = r.w[a]; row.ga = r.g[a]; }
+        else if (name === "Division record") { row.wa = S.DW[a]; row.ga = S.DG[a]; row.wb = S.DW[b]; row.gb = S.DG[b]; }
+        else if (name === "Conference record") { row.wa = S.CW[a]; row.ga = S.CG[a]; row.wb = S.CW[b]; row.gb = S.CG[b]; }
+        else if (name === "Common games") { const r = commonRecords(S, [a, b]); if (r) { row.wa = r[0].w; row.ga = r[0].g; row.wb = r[1].w; row.gb = r[1].g; } row.min = sameD ? 1 : 4; }
+        out.push(row);
+        if (v && Math.abs(v[0] - v[1]) > 1e-9) return { winner: v[0] > v[1] ? a : b, why: name, div: sameD, steps: out };
+      }
+      return { winner: null, why: "Coin flip", div: sameD, steps: out };
     }
 
     function orderDivision(S, teams) {
@@ -356,7 +377,7 @@
       return res;
     }
 
-    return { ids, ix, conf, div, divNames, divTeams, confDivs, games, G, actual, rating, homeWinProb, expMargin, evaluate, seedConference, simulate, marginsWithPicks, certainty, teamGames };
+    return { ids, ix, conf, div, divNames, divTeams, confDivs, games, G, actual, rating, homeWinProb, expMargin, evaluate, seedConference, compare2, simulate, marginsWithPicks, certainty, teamGames };
   }
 
   root.PlayoffEngine = Engine;
