@@ -23,6 +23,11 @@
       "permanent": true
     },
     {
+      "source": "/g/2026-w14-recap",
+      "destination": "/g/seahawks-vs-giants-week-14-2026-postgame-recap",
+      "permanent": true
+    },
+    {
       "source": "/g/2026-w14",
       "destination": "/g/seahawks-vs-giants-week-14-2026-preview",
       "permanent": true
