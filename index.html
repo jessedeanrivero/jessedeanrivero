@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Jesse Phillips — Producer, Musician &amp; Music Consultant for Artists &amp; Churches</title>
-<meta name="description" content="I'm Jesse — a producer, musician and music consultant. I help artists and churches make music, taking songs from rough demos to finished, released tracks. Production, songwriting, and consultation based in Nashville, TN." />
+<title>Jesse Phillips | Nashville Songwriter, Producer &amp; Musician</title>
+<meta name="description" content="I'm Jesse Phillips, a songwriter, producer and musician in the Nashville area. I help artists and churches make music, from rough demos to released songs." />
 <meta name="keywords" content="music producer, worship music producer, Christian music producer, session bassist, worship consultant, church songwriting, song production, Nashville music producer, Jesse Phillips" />
 <meta name="author" content="Jesse Phillips" />
 <link rel="canonical" href="https://jessedeanrivero.com/" />
@@ -13,13 +13,13 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Jesse Phillips" />
-<meta property="og:title" content="Jesse Phillips — Producer, Musician &amp; Music Consultant" />
-<meta property="og:description" content="I help artists and churches make music — from rough demos to finished, released songs. Producing, songwriting, and consultation." />
+<meta property="og:title" content="Jesse Phillips | Nashville Songwriter, Producer &amp; Musician" />
+<meta property="og:description" content="I help artists and churches make music, from rough demos to finished, released songs. Producing, songwriting, and consultation." />
 <meta property="og:url" content="https://jessedeanrivero.com/" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Jesse Phillips — Producer, Musician &amp; Music Consultant" />
-<meta name="twitter:description" content="I help artists and churches make music — from rough demos to finished, released songs." />
+<meta name="twitter:title" content="Jesse Phillips | Nashville Songwriter, Producer &amp; Musician" />
+<meta name="twitter:description" content="I help artists and churches make music, from rough demos to finished, released songs." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,15 +32,22 @@
   "name":"Jesse Phillips",
   "alternateName":"Jesse Dean Rivero",
   "url":"https://jessedeanrivero.com/",
-  "jobTitle":"Music Producer, Musician & Music Consultant",
-  "description":"Producer, musician and music consultant helping artists and churches make music — from rough demos to finished, released songs.",
+  "jobTitle":["Songwriter","Music Producer","Musician","Music Consultant"],
+  "description":"Jesse Phillips is a songwriter, producer and musician in the Nashville area. He writes with WieRok Entertainment, co-founded the songwriting app Songstage, and leads the worship band Good Things Collective with Jen Holm.",
   "knowsAbout":["Music Production","Worship Music","Christian Music","Songwriting","Bass Guitar","Church Music Consulting","Spotify Playlisting"],
   "address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"},
   "email":"jessedeanrivero@gmail.com",
   "sameAs":[
     "https://www.instagram.com/thejessephillips",
-    "https://www.youtube.com/jessedeanrivero"
+    "https://www.youtube.com/jessedeanrivero",
+    "https://www.linkedin.com/in/jessedeanrivero/",
+    "https://wierok.com/showcase/jesse-phillips/"
   ],
+  "affiliation":[
+    {"@type":"Organization","name":"Songstage","url":"https://www.songstage.app/"},
+    {"@type":"Organization","name":"WieRok Entertainment","url":"https://wierok.com/"}
+  ],
+  "memberOf":{"@type":"MusicGroup","name":"Good Things Collective","url":"https://gtcomusic.com/"},
   "makesOffer":[
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Music Production","description":"Producing projects from drafts to Spotify releases."}},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Songwriting & Songwriting Programs","description":"Writing songs with churches and implementing songwriting programs."}},
@@ -151,6 +158,12 @@
   .vision h2{font-family:var(--serif);font-weight:330;font-style:italic;font-size:clamp(34px,5.6vw,72px);line-height:1.02}
   .vision p{margin:30px 0 0;font-size:clamp(17px,2vw,21px);color:var(--muted);line-height:1.62;max-width:46ch}
 
+  .panel.about{min-height:130vh;justify-content:flex-start}
+  .about h2{font-family:var(--serif);font-weight:330;font-size:clamp(30px,4.6vw,60px);line-height:1.04}
+  .about p{margin:24px 0 0;font-size:clamp(17px,1.8vw,20px);color:rgba(247,239,227,.84);line-height:1.62;max-width:50ch}
+  .about p a{color:var(--gold-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .about p a:hover{color:var(--gold)}
+
   .steps .inner{max-width:640px}
   .step{display:flex;align-items:baseline;gap:24px;padding:22px 4px;border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:0}
@@ -234,11 +247,12 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 
 <nav class="dots" id="dots">
   <button class="dot" data-label="Intro" data-i="0"></button>
-  <button class="dot" data-label="Work" data-i="1"></button>
-  <button class="dot" data-label="Services" data-i="2"></button>
-  <button class="dot" data-label="Vision" data-i="3"></button>
-  <button class="dot" data-label="Steps" data-i="4"></button>
-  <button class="dot" data-label="Hire" data-i="5"></button>
+  <button class="dot" data-label="About" data-i="1"></button>
+  <button class="dot" data-label="Work" data-i="2"></button>
+  <button class="dot" data-label="Services" data-i="3"></button>
+  <button class="dot" data-label="Vision" data-i="4"></button>
+  <button class="dot" data-label="Steps" data-i="5"></button>
+  <button class="dot" data-label="Hire" data-i="6"></button>
 </nav>
 
 <main>
@@ -247,11 +261,20 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     <div class="hero-shade"></div>
     <div class="inner">
       <span class="eyebrow reveal">Producer · Musician · Consultant</span>
-      <h1 class="reveal d1">I'm Jesse. I help artists and churches <span class="accent">make music.</span></h1>
+      <h1 class="reveal d1">I'm Jesse Phillips. I help artists and churches <span class="accent">make music.</span></h1>
       <div class="cta-row reveal d2">
         <a class="btn" href="mailto:jessedeanrivero@gmail.com?subject=Let's%20make%20music">Hire Jesse</a>
         <span class="scroll-cue"><span class="dotline"></span> Scroll to see work</span>
       </div>
+    </div>
+  </section>
+
+  <section class="panel about" id="about" data-frame="0.1">
+    <div class="inner">
+      <h2 class="reveal">A little about me.</h2>
+      <p class="reveal d1">I'm a songwriter, producer and musician in the Nashville area, originally from Seattle. I'm signed to <a href="https://wierok.com/showcase/jesse-phillips/" target="_blank" rel="noopener">WieRok Entertainment</a> as a songwriter, and I've toured or shared the stage with Jon Reddick, Chris McClarney, Aaron Shust and Christy Nockels.</p>
+      <p class="reveal d2">I also co-founded <a href="https://www.songstage.app/" target="_blank" rel="noopener">Songstage</a> with my brother Dylan and my co-writer Zander Jones. It's an app where songwriters write songs together, keep track of who wrote what, and get those songs ready for the next opportunity.</p>
+      <p class="reveal d3">And I lead a worship band called <a href="https://gtcomusic.com/" target="_blank" rel="noopener">Good Things Collective</a> with Jen Holm.</p>
     </div>
   </section>
 

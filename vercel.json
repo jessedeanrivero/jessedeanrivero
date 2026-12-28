@@ -6,7 +6,9 @@
     { "source": "/inquire", "destination": "/", "permanent": true },
     { "source": "/artists", "destination": "/#work", "permanent": true },
     { "source": "/hillcityrecording", "destination": "/", "permanent": true },
-    { "source": "/downloads", "destination": "/", "permanent": true }
+    { "source": "/downloads", "destination": "/", "permanent": true },
+    { "source": "/seahawks", "destination": "https://www.hawkswarroom.com/", "permanent": true },
+    { "source": "/seahawks/:path*", "destination": "https://www.hawkswarroom.com/:path*", "permanent": true }
   ],
   "headers": [
     {
