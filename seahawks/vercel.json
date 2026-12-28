@@ -33,6 +33,11 @@
       "permanent": true
     },
     {
+      "source": "/g/2026-w16-recap",
+      "destination": "/g/seahawks-vs-rams-week-16-2026-postgame-recap",
+      "permanent": true
+    },
+    {
       "source": "/g/2026-w16",
       "destination": "/g/seahawks-vs-rams-week-16-2026-preview",
       "permanent": true
