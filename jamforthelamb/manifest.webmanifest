@@ -1,0 +1,29 @@
+{
+  "name": "JAM FOR THE LAMB",
+  "short_name": "Jam For the Lamb",
+  "description": "An N64-style Christian bass player career simulator: church gigs, radio singles, and one bar the deacons heard about.",
+  "start_url": "/jamforthelamb",
+  "scope": "/jamforthelamb",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1b1430",
+  "theme_color": "#1b1430",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "/jamforthelamb"
+}
